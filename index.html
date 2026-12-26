@@ -127,22 +127,23 @@
     }
     .memo-actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-top: 10px;
     }
     .memo-btn {
-      padding: 11px 8px;
-      font-size: 14px;
+      padding: 11px 6px;
+      font-size: 13px;
       font-weight: 700;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       background: var(--accent-dark);
       color: #fff;
+      white-space: nowrap;
     }
-    .memo-btn.undo { background: #334155; }
-    .memo-btn.undo:disabled { opacity: 0.4; cursor: default; }
+    .memo-btn.history { background: #334155; }
+    .memo-btn.history:disabled { opacity: 0.4; cursor: default; }
     .memo-btn.secondary { background: #555; }
 
     /* 保存整理 */
@@ -564,8 +565,9 @@
         <textarea id="memoText" class="memo-textarea" placeholder="ここにメモを入力（自動保存）"></textarea>
         <div class="memo-actions">
           <button class="memo-btn" type="button" onclick="copyCurrentMemo()">📋 コピー</button>
-          <button class="memo-btn undo" id="memoUndoBtn" type="button" onclick="undoMemo()" disabled>↩ 戻す</button>
-          <button class="memo-btn secondary" type="button" onclick="clearCurrentMemo()">このタブをクリア</button>
+          <button class="memo-btn history" id="memoUndoBtn" type="button" onclick="undoMemo()" disabled>↩ 戻る</button>
+          <button class="memo-btn history" id="memoRedoBtn" type="button" onclick="redoMemo()" disabled>↪ 進む</button>
+          <button class="memo-btn secondary" type="button" onclick="clearCurrentMemo()">クリア</button>
         </div>
 
         <details class="memo-manage" id="memoManage">
@@ -776,6 +778,7 @@
     let finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE));
     let memoState = JSON.parse(JSON.stringify(DEFAULT_MEMO_STATE));
     let memoUndoStack = [];
+    let memoRedoStack = [];
     let lastTypingSnapshotTimer = null;
     let pendingTypingBase = null;
 
@@ -865,10 +868,11 @@
       setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    // 1. メモ帳（番号タブ・Undo・保存整理・自動保存）
+    // 1. メモ帳（番号タブ・戻る/進む・保存整理・自動保存）
     const memoTabsEl = document.getElementById('memoTabs');
     const memoTextEl = document.getElementById('memoText');
     const memoUndoBtn = document.getElementById('memoUndoBtn');
+    const memoRedoBtn = document.getElementById('memoRedoBtn');
     const memoMetaEl = document.getElementById('memoMeta');
     const memoSnapCountEl = document.getElementById('memoSnapCount');
     const memoSnapListEl = document.getElementById('memoSnapList');
@@ -877,13 +881,17 @@
     function pushMemoUndo(entry) {
       memoUndoStack.push(entry);
       if (memoUndoStack.length > 30) memoUndoStack.shift();
-      updateMemoUndoButton();
+      memoRedoStack = [];
+      updateMemoHistoryButtons();
     }
 
-    function updateMemoUndoButton() {
-      const count = memoUndoStack.length;
-      memoUndoBtn.disabled = count === 0;
-      memoUndoBtn.textContent = count > 0 ? `↩ 戻す (${count})` : '↩ 戻す';
+    function updateMemoHistoryButtons() {
+      const uCount = memoUndoStack.length;
+      const rCount = memoRedoStack.length;
+      memoUndoBtn.disabled = uCount === 0;
+      memoRedoBtn.disabled = rCount === 0;
+      memoUndoBtn.textContent = uCount > 0 ? `↩ 戻る(${uCount})` : '↩ 戻る';
+      memoRedoBtn.textContent = rCount > 0 ? `↪ 進む(${rCount})` : '↪ 進む';
     }
 
     function updateMemoMeta() {
@@ -966,7 +974,8 @@
           pushMemoUndo({
             type: 'edit',
             index: pendingTypingBase.index,
-            content: pendingTypingBase.content
+            before: pendingTypingBase.content,
+            after: current
           });
         }
         pendingTypingBase = null;
@@ -999,18 +1008,62 @@
         const insertIdx = Math.min(entry.index, memoState.items.length);
         memoState.items.splice(insertIdx, 0, entry.content);
         memoState.activeIndex = insertIdx;
+        memoRedoStack.push(entry);
         showToast(`タブ${insertIdx + 1}を復元しました`);
       } else if (entry.type === 'clearTab' || entry.type === 'edit') {
         const targetIdx = Math.min(entry.index, memoState.items.length - 1);
-        memoState.items[targetIdx] = entry.content;
+        const currentAfter = memoState.items[targetIdx] || '';
+        memoState.items[targetIdx] = entry.before;
         memoState.activeIndex = targetIdx;
+        memoRedoStack.push({
+          type: entry.type,
+          index: targetIdx,
+          before: entry.before,
+          after: currentAfter
+        });
         showToast('直前の内容に戻しました');
       }
 
+      if (memoRedoStack.length > 30) memoRedoStack.shift();
       renderMemoTabs();
       memoTextEl.value = memoState.items[memoState.activeIndex] || '';
       updateMemoMeta();
-      updateMemoUndoButton();
+      updateMemoHistoryButtons();
+      persistAllFields();
+    }
+
+    function redoMemo() {
+      flushPendingTypingUndo();
+      const entry = memoRedoStack.pop();
+      if (!entry) return;
+
+      if (entry.type === 'deleteTab') {
+        if (memoState.items.length > 1) {
+          const delIdx = Math.min(entry.index, memoState.items.length - 1);
+          memoState.items.splice(delIdx, 1);
+          memoState.activeIndex = Math.min(delIdx, memoState.items.length - 1);
+          memoUndoStack.push(entry);
+          showToast(`タブ${delIdx + 1}を再削除しました`);
+        }
+      } else if (entry.type === 'clearTab' || entry.type === 'edit') {
+        const targetIdx = Math.min(entry.index, memoState.items.length - 1);
+        const currentBefore = memoState.items[targetIdx] || '';
+        memoState.items[targetIdx] = entry.after;
+        memoState.activeIndex = targetIdx;
+        memoUndoStack.push({
+          type: entry.type,
+          index: targetIdx,
+          before: currentBefore,
+          after: entry.after
+        });
+        showToast('やり直しました');
+      }
+
+      if (memoUndoStack.length > 30) memoUndoStack.shift();
+      renderMemoTabs();
+      memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+      updateMemoMeta();
+      updateMemoHistoryButtons();
       persistAllFields();
     }
 
@@ -1025,7 +1078,7 @@
       const idx = memoState.activeIndex;
       const prevContent = memoState.items[idx] || '';
       if (!prevContent) return;
-      pushMemoUndo({ type: 'clearTab', index: idx, content: prevContent });
+      pushMemoUndo({ type: 'clearTab', index: idx, before: prevContent, after: '' });
       memoState.items[idx] = '';
       memoTextEl.value = '';
       updateMemoMeta();
@@ -1069,13 +1122,17 @@
         restoreBtn.textContent = '復元';
         restoreBtn.addEventListener('click', () => {
           flushPendingTypingUndo();
+          const prevContent = memoState.items[memoState.activeIndex] || '';
+          const nextItems = snap.items.map(t => String(t || ''));
+          const nextActive = Math.min(snap.activeIndex || 0, nextItems.length - 1);
           pushMemoUndo({
             type: 'edit',
-            index: memoState.activeIndex,
-            content: memoState.items[memoState.activeIndex] || ''
+            index: nextActive,
+            before: prevContent,
+            after: nextItems[nextActive] || ''
           });
-          memoState.items = snap.items.map(t => String(t || ''));
-          memoState.activeIndex = Math.min(snap.activeIndex || 0, memoState.items.length - 1);
+          memoState.items = nextItems;
+          memoState.activeIndex = nextActive;
           renderMemoTabs();
           memoTextEl.value = memoState.items[memoState.activeIndex] || '';
           updateMemoMeta();
@@ -1129,13 +1186,17 @@
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.items) || parsed.items.length === 0) return;
         flushPendingTypingUndo();
+        const prevContent = memoState.items[memoState.activeIndex] || '';
+        const nextItems = parsed.items.map(t => String(t || ''));
+        const nextActive = Math.min(Math.max(0, Number(parsed.activeIndex) || 0), nextItems.length - 1);
         pushMemoUndo({
           type: 'edit',
-          index: memoState.activeIndex,
-          content: memoState.items[memoState.activeIndex] || ''
+          index: nextActive,
+          before: prevContent,
+          after: nextItems[nextActive] || ''
         });
-        memoState.items = parsed.items.map(t => String(t || ''));
-        memoState.activeIndex = Math.min(Math.max(0, Number(parsed.activeIndex) || 0), memoState.items.length - 1);
+        memoState.items = nextItems;
+        memoState.activeIndex = nextActive;
         renderMemoTabs();
         memoTextEl.value = memoState.items[memoState.activeIndex] || '';
         updateMemoMeta();
@@ -1532,7 +1593,7 @@
     renderSnapshots();
     memoTextEl.value = memoState.items[memoState.activeIndex] || '';
     updateMemoMeta();
-    updateMemoUndoButton();
+    updateMemoHistoryButtons();
     if (document.getElementById('mochimedal').value) {
       const r = calculateMedalLogic(document.getElementById('mochimedal').value);
       document.getElementById('hankan').innerText = r.hankan.toLocaleString();
