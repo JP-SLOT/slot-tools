@@ -54,7 +54,168 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* 1. ジャグラー合算計算 */
+    /* 1. メモ帳 */
+    .memo-box {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .memo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .memo-head h2 { margin: 0; font-size: 18px; color: #fff; }
+    .memo-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .memo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .memo-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1a1d24;
+      color: var(--muted);
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .memo-tab.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .memo-tab-del {
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.75;
+      padding: 0 2px;
+    }
+    .memo-tab-del:hover { opacity: 1; color: var(--minus); }
+    .memo-add-btn {
+      background: #333;
+      color: #fff;
+      border: 1px dashed #666;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .memo-textarea {
+      width: 100%;
+      height: 460px;
+      min-height: 360px;
+      font-size: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #141414;
+      color: #fff;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .memo-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .memo-btn {
+      padding: 11px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--accent-dark);
+      color: #fff;
+    }
+    .memo-btn.undo { background: #334155; }
+    .memo-btn.undo:disabled { opacity: 0.4; cursor: default; }
+    .memo-btn.secondary { background: #555; }
+
+    /* 保存整理 */
+    .memo-manage {
+      margin-top: 14px;
+      border-top: 1px solid #444;
+      padding-top: 12px;
+    }
+    .memo-manage-summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .memo-manage-body { margin-top: 10px; }
+    .memo-manage-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .memo-mini-btn {
+      background: #333;
+      color: #f1f5f9;
+      border: 1px solid #555;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .memo-backup-area {
+      width: 100%;
+      min-height: 84px;
+      background: #141414;
+      color: #e2e8f0;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 10px;
+    }
+    .memo-snap-list { display: flex; flex-direction: column; gap: 6px; }
+    .memo-snap-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #1a1d24;
+      border: 1px solid #3a3f4b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .memo-snap-actions { display: flex; gap: 6px; }
+    .memo-snap-btn {
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .memo-snap-btn.restore { background: var(--accent-dark); }
+
+    /* 2. ジャグラー合算計算 */
     .jg-box {
       background: #2a2a2a;
       border: 1px solid #444;
@@ -101,7 +262,7 @@
       min-height: 60px;
     }
 
-    /* 2. メダル調整計算ツール */
+    /* 3. メダル調整計算ツール */
     .medal-card {
       background: #ffffff;
       color: #222222;
@@ -156,7 +317,7 @@
     .medal-highlight.minus { color: #dc3545; }
     .medal-highlight.plus { color: #007bff; }
 
-    /* 3. 収支計算ツール */
+    /* 4. 収支計算ツール */
     .shushi-box { background: #2a2a2a; padding: 15px; border-radius: 12px; border: 1px solid #444; }
     .shushi-box h2 {
       font-size: 16px;
@@ -281,7 +442,7 @@
       color: var(--minus);
     }
 
-    /* 4. GOD 神々の軌跡 ベース計算 */
+    /* 5. GOD 神々の軌跡 ベース計算 */
     .god-box {
       background: #2a2a2a;
       border: 2px solid var(--gold-dark);
@@ -340,84 +501,6 @@
       border-top: 1px dashed #444;
     }
 
-    /* 5. メモ帳 */
-    .memo-box {
-      background: #2a2a2a;
-      border: 1px solid #444;
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .memo-box h2 { margin: 0 0 10px; font-size: 18px; color: #fff; }
-    .memo-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-    .memo-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #1a1d24;
-      color: var(--muted);
-      border: 1px solid #444;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-    }
-    .memo-tab.active {
-      background: var(--accent-dark);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .memo-tab-del {
-      font-size: 12px;
-      line-height: 1;
-      opacity: 0.75;
-      padding: 0 2px;
-    }
-    .memo-tab-del:hover { opacity: 1; color: var(--minus); }
-    .memo-add-btn {
-      background: #333;
-      color: #fff;
-      border: 1px dashed #666;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .memo-textarea {
-      width: 100%;
-      height: 360px;
-      min-height: 260px;
-      font-size: 16px;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #555;
-      background: #141414;
-      color: #fff;
-      resize: vertical;
-      line-height: 1.55;
-    }
-    .memo-actions { display: flex; gap: 10px; margin-top: 10px; }
-    .memo-btn {
-      flex: 1;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 700;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      background: var(--accent-dark);
-      color: #fff;
-    }
-    .memo-btn.secondary { background: #555; }
-
     /* 下部タブバー */
     nav.bottom-nav {
       position: fixed;
@@ -473,13 +556,33 @@
     <!-- 1. メモ帳 -->
     <section id="tab-memo" class="tab-panel active">
       <div class="memo-box">
-        <h2>メモ帳</h2>
+        <div class="memo-head">
+          <h2>メモ帳</h2>
+          <span class="memo-meta" id="memoMeta">0文字</span>
+        </div>
         <div class="memo-tabs" id="memoTabs"></div>
         <textarea id="memoText" class="memo-textarea" placeholder="ここにメモを入力（自動保存）"></textarea>
         <div class="memo-actions">
           <button class="memo-btn" type="button" onclick="copyCurrentMemo()">📋 コピー</button>
+          <button class="memo-btn undo" id="memoUndoBtn" type="button" onclick="undoMemo()" disabled>↩ 戻す</button>
           <button class="memo-btn secondary" type="button" onclick="clearCurrentMemo()">このタブをクリア</button>
         </div>
+
+        <details class="memo-manage" id="memoManage">
+          <summary class="memo-manage-summary">
+            <span>保存整理（バックアップ・復元）</span>
+            <span class="memo-meta" id="memoSnapCount">0件</span>
+          </summary>
+          <div class="memo-manage-body">
+            <div class="memo-manage-btns">
+              <button class="memo-mini-btn" type="button" onclick="saveMemoSnapshot()">今を保存</button>
+              <button class="memo-mini-btn" type="button" onclick="exportMemoJson()">JSON書き出し</button>
+              <button class="memo-mini-btn" type="button" onclick="importMemoJson()">JSON読み込み</button>
+            </div>
+            <textarea id="memoBackupArea" class="memo-backup-area" placeholder="JSON書き出し・読み込み用エリア"></textarea>
+            <div class="memo-snap-list" id="memoSnapList"></div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -666,11 +769,15 @@
 
     const DEFAULT_MEMO_STATE = {
       activeIndex: 0,
-      items: ['', '', '']
+      items: ['', '', ''],
+      snapshots: []
     };
 
     let finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE));
     let memoState = JSON.parse(JSON.stringify(DEFAULT_MEMO_STATE));
+    let memoUndoStack = [];
+    let lastTypingSnapshotTimer = null;
+    let pendingTypingBase = null;
 
     function loadStorageState() {
       try {
@@ -715,7 +822,8 @@
       if (state.memoState && Array.isArray(state.memoState.items) && state.memoState.items.length > 0) {
         memoState = {
           activeIndex: Math.min(Math.max(0, Number(state.memoState.activeIndex) || 0), state.memoState.items.length - 1),
-          items: state.memoState.items.map(v => String(v || ''))
+          items: state.memoState.items.map(v => String(v || '')),
+          snapshots: Array.isArray(state.memoState.snapshots) ? state.memoState.snapshots.slice(0, 10) : []
         };
       }
       return state.activeTab || null;
@@ -757,7 +865,288 @@
       setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    // 1. ジャグラー合算計算
+    // 1. メモ帳（番号タブ・Undo・保存整理・自動保存）
+    const memoTabsEl = document.getElementById('memoTabs');
+    const memoTextEl = document.getElementById('memoText');
+    const memoUndoBtn = document.getElementById('memoUndoBtn');
+    const memoMetaEl = document.getElementById('memoMeta');
+    const memoSnapCountEl = document.getElementById('memoSnapCount');
+    const memoSnapListEl = document.getElementById('memoSnapList');
+    const memoBackupAreaEl = document.getElementById('memoBackupArea');
+
+    function pushMemoUndo(entry) {
+      memoUndoStack.push(entry);
+      if (memoUndoStack.length > 30) memoUndoStack.shift();
+      updateMemoUndoButton();
+    }
+
+    function updateMemoUndoButton() {
+      const count = memoUndoStack.length;
+      memoUndoBtn.disabled = count === 0;
+      memoUndoBtn.textContent = count > 0 ? `↩ 戻す (${count})` : '↩ 戻す';
+    }
+
+    function updateMemoMeta() {
+      const text = memoState.items[memoState.activeIndex] || '';
+      memoMetaEl.textContent = `${text.length}文字`;
+    }
+
+    function renderMemoTabs() {
+      memoTabsEl.innerHTML = '';
+      memoState.items.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'memo-tab' + (idx === memoState.activeIndex ? ' active' : '');
+        btn.textContent = String(idx + 1);
+        btn.addEventListener('click', () => {
+          flushPendingTypingUndo();
+          memoState.activeIndex = idx;
+          renderMemoTabs();
+          memoTextEl.value = memoState.items[idx] || '';
+          updateMemoMeta();
+          persistAllFields();
+        });
+
+        if (memoState.items.length > 1) {
+          const del = document.createElement('span');
+          del.className = 'memo-tab-del';
+          del.textContent = '×';
+          del.addEventListener('click', e => {
+            e.stopPropagation();
+            flushPendingTypingUndo();
+            const removedContent = memoState.items[idx] || '';
+            const prevActive = memoState.activeIndex;
+            memoState.items.splice(idx, 1);
+            if (memoState.activeIndex >= memoState.items.length) {
+              memoState.activeIndex = memoState.items.length - 1;
+            }
+            pushMemoUndo({
+              type: 'deleteTab',
+              index: idx,
+              content: removedContent,
+              prevActive
+            });
+            renderMemoTabs();
+            memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+            updateMemoMeta();
+            persistAllFields();
+            showToast(`タブ${idx + 1}を削除（戻せます）`);
+          });
+          btn.appendChild(del);
+        }
+
+        memoTabsEl.appendChild(btn);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'memo-add-btn';
+      addBtn.textContent = '＋';
+      addBtn.addEventListener('click', () => {
+        flushPendingTypingUndo();
+        memoState.items.push('');
+        memoState.activeIndex = memoState.items.length - 1;
+        renderMemoTabs();
+        memoTextEl.value = '';
+        memoTextEl.focus();
+        updateMemoMeta();
+        persistAllFields();
+      });
+      memoTabsEl.appendChild(addBtn);
+    }
+
+    function flushPendingTypingUndo() {
+      if (lastTypingSnapshotTimer) {
+        clearTimeout(lastTypingSnapshotTimer);
+        lastTypingSnapshotTimer = null;
+      }
+      if (pendingTypingBase) {
+        const current = memoState.items[pendingTypingBase.index] || '';
+        if (current !== pendingTypingBase.content) {
+          pushMemoUndo({
+            type: 'edit',
+            index: pendingTypingBase.index,
+            content: pendingTypingBase.content
+          });
+        }
+        pendingTypingBase = null;
+      }
+    }
+
+    memoTextEl.addEventListener('input', () => {
+      const idx = memoState.activeIndex;
+      if (!pendingTypingBase || pendingTypingBase.index !== idx) {
+        pendingTypingBase = { index: idx, content: memoState.items[idx] || '' };
+      }
+      memoState.items[idx] = memoTextEl.value;
+      updateMemoMeta();
+      persistAllFields();
+
+      if (lastTypingSnapshotTimer) clearTimeout(lastTypingSnapshotTimer);
+      lastTypingSnapshotTimer = setTimeout(() => {
+        flushPendingTypingUndo();
+      }, 900);
+    });
+
+    memoTextEl.addEventListener('blur', flushPendingTypingUndo);
+
+    function undoMemo() {
+      flushPendingTypingUndo();
+      const entry = memoUndoStack.pop();
+      if (!entry) return;
+
+      if (entry.type === 'deleteTab') {
+        const insertIdx = Math.min(entry.index, memoState.items.length);
+        memoState.items.splice(insertIdx, 0, entry.content);
+        memoState.activeIndex = insertIdx;
+        showToast(`タブ${insertIdx + 1}を復元しました`);
+      } else if (entry.type === 'clearTab' || entry.type === 'edit') {
+        const targetIdx = Math.min(entry.index, memoState.items.length - 1);
+        memoState.items[targetIdx] = entry.content;
+        memoState.activeIndex = targetIdx;
+        showToast('直前の内容に戻しました');
+      }
+
+      renderMemoTabs();
+      memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+      updateMemoMeta();
+      updateMemoUndoButton();
+      persistAllFields();
+    }
+
+    function copyCurrentMemo() {
+      const text = memoState.items[memoState.activeIndex] || '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => showToast('コピー完了しました！'));
+    }
+
+    function clearCurrentMemo() {
+      flushPendingTypingUndo();
+      const idx = memoState.activeIndex;
+      const prevContent = memoState.items[idx] || '';
+      if (!prevContent) return;
+      pushMemoUndo({ type: 'clearTab', index: idx, content: prevContent });
+      memoState.items[idx] = '';
+      memoTextEl.value = '';
+      updateMemoMeta();
+      persistAllFields();
+      showToast('クリアしました（戻せます）');
+    }
+
+    function formatNowLabel() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderSnapshots() {
+      const snaps = memoState.snapshots || [];
+      memoSnapCountEl.textContent = `${snaps.length}件`;
+      memoSnapListEl.innerHTML = '';
+
+      if (!snaps.length) {
+        const empty = document.createElement('div');
+        empty.className = 'memo-meta';
+        empty.textContent = '保存されたスナップショットはありません';
+        memoSnapListEl.appendChild(empty);
+        return;
+      }
+
+      snaps.forEach((snap, idx) => {
+        const row = document.createElement('div');
+        row.className = 'memo-snap-item';
+
+        const info = document.createElement('span');
+        const totalChars = (snap.items || []).reduce((s, t) => s + String(t || '').length, 0);
+        info.textContent = `${snap.savedAt}（${(snap.items || []).length}タブ / ${totalChars}文字）`;
+
+        const actions = document.createElement('div');
+        actions.className = 'memo-snap-actions';
+
+        const restoreBtn = document.createElement('button');
+        restoreBtn.type = 'button';
+        restoreBtn.className = 'memo-snap-btn restore';
+        restoreBtn.textContent = '復元';
+        restoreBtn.addEventListener('click', () => {
+          flushPendingTypingUndo();
+          pushMemoUndo({
+            type: 'edit',
+            index: memoState.activeIndex,
+            content: memoState.items[memoState.activeIndex] || ''
+          });
+          memoState.items = snap.items.map(t => String(t || ''));
+          memoState.activeIndex = Math.min(snap.activeIndex || 0, memoState.items.length - 1);
+          renderMemoTabs();
+          memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+          updateMemoMeta();
+          persistAllFields();
+          showToast('スナップショットを復元しました');
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'memo-snap-btn';
+        delBtn.textContent = '削除';
+        delBtn.addEventListener('click', () => {
+          memoState.snapshots.splice(idx, 1);
+          renderSnapshots();
+          persistAllFields();
+        });
+
+        actions.append(restoreBtn, delBtn);
+        row.append(info, actions);
+        memoSnapListEl.appendChild(row);
+      });
+    }
+
+    function saveMemoSnapshot() {
+      flushPendingTypingUndo();
+      memoState.snapshots = memoState.snapshots || [];
+      memoState.snapshots.unshift({
+        savedAt: formatNowLabel(),
+        activeIndex: memoState.activeIndex,
+        items: memoState.items.map(t => String(t || ''))
+      });
+      if (memoState.snapshots.length > 10) memoState.snapshots.length = 10;
+      renderSnapshots();
+      persistAllFields();
+      showToast('スナップショットを保存しました');
+    }
+
+    function exportMemoJson() {
+      const payload = JSON.stringify({
+        activeIndex: memoState.activeIndex,
+        items: memoState.items
+      }, null, 2);
+      memoBackupAreaEl.value = payload;
+      navigator.clipboard.writeText(payload).then(() => showToast('JSONをコピーしました'));
+    }
+
+    function importMemoJson() {
+      const raw = memoBackupAreaEl.value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.items) || parsed.items.length === 0) return;
+        flushPendingTypingUndo();
+        pushMemoUndo({
+          type: 'edit',
+          index: memoState.activeIndex,
+          content: memoState.items[memoState.activeIndex] || ''
+        });
+        memoState.items = parsed.items.map(t => String(t || ''));
+        memoState.activeIndex = Math.min(Math.max(0, Number(parsed.activeIndex) || 0), memoState.items.length - 1);
+        renderMemoTabs();
+        memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+        updateMemoMeta();
+        persistAllFields();
+        showToast('JSONから復元しました');
+      } catch (e) {
+        showToast('JSONの形式が正しくありません');
+      }
+    }
+
+    // 2. ジャグラー合算計算
     const src = document.getElementById('src');
     const out = document.getElementById('out');
 
@@ -845,7 +1234,7 @@
       persistAllFields();
     }
 
-    // 2. メダル調整計算ツール
+    // 3. メダル調整計算ツール
     function calculateMedalLogic(mochimedal) {
       const b3 = Number(mochimedal);
       if (isNaN(b3) || b3 <= 0) return { hankan: 0, chosei: 0 };
@@ -873,7 +1262,7 @@
       btn.disabled = false;
     }
 
-    // 3. 収支計算ツール
+    // 4. 収支計算ツール
     function calc1() {
       const rec = parseInt(document.getElementById('receive1').value) || 0;
       const cash = parseInt(document.getElementById('cash1').value) || 0;
@@ -966,7 +1355,7 @@
       navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
     }
 
-    // 3-3. 最終収支・残金計算
+    // 4-3. 最終収支・残金計算
     function parseFinalNum(val) {
       const half = String(val || '').replace(/[０-９，．－]/g, s =>
         String.fromCharCode(s.charCodeAt(0) - 0xFEE0)
@@ -1079,7 +1468,7 @@
       navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
     }
 
-    // 4. GOD 神々の軌跡 ベース計算
+    // 5. GOD 神々の軌跡 ベース計算
     function calculateBase() {
       const payout = parseFloat(document.getElementById('payout').value) || 0;
       let diffRaw = document.getElementById('diff').value.trim();
@@ -1125,77 +1514,6 @@
       persistAllFields();
     }
 
-    // 5. メモ帳（1, 2, 3... 番号タブ・自動保存）
-    const memoTabsEl = document.getElementById('memoTabs');
-    const memoTextEl = document.getElementById('memoText');
-
-    function renderMemoTabs() {
-      memoTabsEl.innerHTML = '';
-      memoState.items.forEach((_, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'memo-tab' + (idx === memoState.activeIndex ? ' active' : '');
-        btn.textContent = String(idx + 1);
-        btn.addEventListener('click', () => {
-          memoState.activeIndex = idx;
-          renderMemoTabs();
-          memoTextEl.value = memoState.items[idx] || '';
-          persistAllFields();
-        });
-
-        if (memoState.items.length > 1) {
-          const del = document.createElement('span');
-          del.className = 'memo-tab-del';
-          del.textContent = '×';
-          del.addEventListener('click', e => {
-            e.stopPropagation();
-            memoState.items.splice(idx, 1);
-            if (memoState.activeIndex >= memoState.items.length) {
-              memoState.activeIndex = memoState.items.length - 1;
-            }
-            renderMemoTabs();
-            memoTextEl.value = memoState.items[memoState.activeIndex] || '';
-            persistAllFields();
-          });
-          btn.appendChild(del);
-        }
-
-        memoTabsEl.appendChild(btn);
-      });
-
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'memo-add-btn';
-      addBtn.textContent = '＋';
-      addBtn.addEventListener('click', () => {
-        memoState.items.push('');
-        memoState.activeIndex = memoState.items.length - 1;
-        renderMemoTabs();
-        memoTextEl.value = '';
-        memoTextEl.focus();
-        persistAllFields();
-      });
-      memoTabsEl.appendChild(addBtn);
-    }
-
-    memoTextEl.addEventListener('input', () => {
-      memoState.items[memoState.activeIndex] = memoTextEl.value;
-      persistAllFields();
-    });
-
-    function copyCurrentMemo() {
-      const text = memoState.items[memoState.activeIndex] || '';
-      if (!text) return;
-      navigator.clipboard.writeText(text).then(() => showToast('コピー完了しました！'));
-    }
-
-    function clearCurrentMemo() {
-      memoState.items[memoState.activeIndex] = '';
-      memoTextEl.value = '';
-      persistAllFields();
-      showToast('クリアしました');
-    }
-
     ['shop1', 'shop2', 'mochimedal', 'payout', 'diff', 'games'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('input', persistAllFields);
@@ -1211,7 +1529,10 @@
     calc2();
     renderFinal();
     renderMemoTabs();
+    renderSnapshots();
     memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+    updateMemoMeta();
+    updateMemoUndoButton();
     if (document.getElementById('mochimedal').value) {
       const r = calculateMedalLogic(document.getElementById('mochimedal').value);
       document.getElementById('hankan').innerText = r.hankan.toLocaleString();
