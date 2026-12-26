@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>スロット計算ツールまとめ</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --gold: #ffd700;
+      --gold-dark: #d4af37;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    main.app-main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* 1. ジャグラー合算計算 */
+    .jg-box {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .jg-box h2 { margin: 0 0 8px; font-size: 18px; color: #fff; }
+    .jg-small { color: #b0b8c4; font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
+    .jg-textarea {
+      width: 100%;
+      height: 340px;
+      min-height: 300px;
+      font-size: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #141414;
+      color: #fff;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .jg-actions { display: flex; gap: 10px; margin-top: 10px; }
+    .jg-btn {
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--accent-dark);
+      color: #fff;
+    }
+    .jg-btn.secondary { background: #475569; }
+    .jg-pre {
+      background: #141414;
+      color: #f8fafc;
+      border: 1px solid #3f3f46;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      font-size: 15px;
+      line-height: 1.55;
+      margin-top: 12px;
+      min-height: 60px;
+    }
+
+    /* 2. メダル調整計算ツール */
+    .medal-card {
+      background: #ffffff;
+      color: #222222;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .medal-card h2 { margin: 0 0 18px; font-size: 20px; color: #222; }
+    .medal-input {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 14px;
+      color: #111;
+      background: #fff;
+    }
+    .medal-input:focus { border-color: #28a745; outline: none; }
+    .medal-btn {
+      width: 100%;
+      padding: 14px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .medal-btn:active { background: #218838; }
+    .medal-btn:disabled { opacity: 0.6; }
+    .medal-result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+      text-align: left;
+    }
+    .medal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 16px;
+      color: #495057;
+    }
+    .medal-highlight { font-weight: 700; font-size: 24px; color: #000; }
+    .medal-highlight.minus { color: #dc3545; }
+    .medal-highlight.plus { color: #007bff; }
+
+    /* 3. 収支計算ツール */
+    .shushi-box { background: #2a2a2a; padding: 15px; border-radius: 12px; border: 1px solid #444; }
+    .shushi-box h2 {
+      font-size: 16px;
+      color: #aaa;
+      margin: 14px 0 6px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+    }
+    .shushi-box h2:first-child { margin-top: 0; }
+    .shushi-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+    .shushi-table td { font-size: 16px; color: #ccc; }
+    .shushi-table td:first-child { width: 92px; }
+    .shushi-table input {
+      width: 100%;
+      padding: 12px;
+      background: #333;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 8px;
+      text-align: right;
+      font-size: 18px;
+    }
+    .shushi-table input.shop-input {
+      text-align: left;
+      font-size: 16px;
+    }
+    .shushi-auto {
+      text-align: right;
+      font-weight: 700;
+      color: #ffd700;
+      font-size: 18px;
+      padding: 12px;
+      background: #333;
+      border-radius: 8px;
+      min-height: 46px;
+    }
+    .shushi-btns { display: flex; gap: 10px; margin-top: 10px; }
+    .shushi-btns button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .shushi-copy { background: #e67e22; }
+    .shushi-clear { background: #555; }
+
+    /* 4. GOD 神々の軌跡 ベース計算 */
+    .god-box {
+      background: #2a2a2a;
+      border: 2px solid var(--gold-dark);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+    }
+    .god-box h2 {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin: 0 0 18px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+    }
+    .god-field { margin-bottom: 16px; }
+    .god-field label { display: block; font-size: 14px; color: #ccc; margin-bottom: 6px; }
+    .god-field input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      background: #333;
+      color: #fff;
+      font-size: 17px;
+    }
+    .god-field input:focus { outline: none; border-color: var(--gold); }
+    .god-btns { display: flex; gap: 10px; margin-top: 10px; }
+    .god-btns button {
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .god-calc { flex: 2; background: linear-gradient(135deg, #ffd700, #d4af37); color: #000; }
+    .god-clear { flex: 1; background: #444; color: #fff; border: 1px solid #666; }
+    .god-error { color: #ff6b6b; font-size: 14px; margin-top: 8px; display: none; text-align: center; }
+    .god-result {
+      margin-top: 20px;
+      padding: 16px;
+      background: #1f1f1f;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      display: none;
+    }
+    .god-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; }
+    .god-main {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #444;
+    }
+
+    /* 下部タブバー */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+    }
+    nav.bottom-nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    nav.bottom-nav button .icon { font-size: 18px; line-height: 1; }
+    nav.bottom-nav button.active { color: var(--accent); font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="app-header" id="page-title">ジャグラー合算計算</header>
+
+  <main class="app-main">
+    <!-- 1. ジャグラー合算計算 -->
+    <section id="tab-juggler" class="tab-panel active">
+      <div class="jg-box">
+        <h2>ジャグラー合算計算</h2>
+        <div class="jg-small">
+          入力例（混在OK）<br>
+          17.17.3727<br>
+          3727.17.17<br>
+          17.17 1/165
+        </div>
+        <textarea id="src" class="jg-textarea" placeholder="17.17.3727&#10;15.11.2811&#10;13.11.2719"></textarea>
+        <div class="jg-actions">
+          <button class="jg-btn" onclick="copyJugglerResult()">📋 コピー</button>
+          <button class="jg-btn secondary" onclick="clearJuggler()">クリア</button>
+        </div>
+        <pre id="out" class="jg-pre"></pre>
+      </div>
+    </section>
+
+    <!-- 2. メダル調整計算ツール -->
+    <section id="tab-medal" class="tab-panel">
+      <div class="medal-card">
+        <h2>メダル調整計算ツール</h2>
+        <input type="number" class="medal-input" id="mochimedal" placeholder="持ちメダルを入力" inputmode="numeric" pattern="[0-9]*">
+        <button class="medal-btn" id="medal-btn" onclick="doCalcMedal()">計算する</button>
+        <div class="medal-result">
+          <div class="medal-row">
+            <span>換金枚数:</span>
+            <span><span id="hankan" class="medal-highlight">-</span> 枚</span>
+          </div>
+          <div class="medal-row">
+            <span>調整枚数:</span>
+            <span><span id="chosei" class="medal-highlight">-</span> 枚</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 収支計算ツール -->
+    <section id="tab-shushi" class="tab-panel">
+      <div class="shushi-box">
+        <h2>メイン計算</h2>
+        <table class="shushi-table">
+          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop1" placeholder="例: メガフェイス淀川"></td></tr>
+          <tr><td>受け取り</td><td><input type="number" inputmode="numeric" id="receive1" oninput="calc1()"></td></tr>
+          <tr><td>使用</td><td id="use1" class="shushi-auto"></td></tr>
+          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash1" oninput="calc1()"></td></tr>
+          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_1" oninput="calc1()"></td></tr>
+          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_1" oninput="calc1()"></td></tr>
+          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange1" oninput="calc1()"></td></tr>
+          <tr><td>持ち</td><td id="total1" class="shushi-auto"></td></tr>
+        </table>
+        <div class="shushi-btns">
+          <button class="shushi-clear" onclick="clearAll1()">クリア</button>
+          <button class="shushi-copy" onclick="copy1()">コピーして報告</button>
+        </div>
+
+        <h2>店舗移動用</h2>
+        <table class="shushi-table">
+          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop2" placeholder="例: 123難波"></td></tr>
+          <tr><td>持ち</td><td><input type="number" inputmode="numeric" id="receive2" oninput="calc2()"></td></tr>
+          <tr><td>使用</td><td id="use2" class="shushi-auto"></td></tr>
+          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash2" oninput="calc2()"></td></tr>
+          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_2" oninput="calc2()"></td></tr>
+          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_2" oninput="calc2()"></td></tr>
+          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange2" oninput="calc2()"></td></tr>
+          <tr><td>持ち</td><td id="total2" class="shushi-auto"></td></tr>
+        </table>
+        <div class="shushi-btns">
+          <button class="shushi-clear" onclick="clearAll2()">クリア</button>
+          <button class="shushi-copy" onclick="copy2()">コピーして報告</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GOD 神々の軌跡 ベース計算 -->
+    <section id="tab-god" class="tab-panel">
+      <div class="god-box">
+        <h2>GOD 神々の軌跡 ベース計算</h2>
+        <div class="god-field">
+          <label for="payout">獲得枚数 (a)</label>
+          <input type="number" id="payout" placeholder="例: 1500" inputmode="numeric">
+        </div>
+        <div class="god-field">
+          <label for="diff">差枚 (マイナスは頭にマイナスを付ける)</label>
+          <input type="text" id="diff" placeholder="例: -500 または 1000">
+        </div>
+        <div class="god-field">
+          <label for="games">通常ゲーム数 (d)</label>
+          <input type="number" id="games" placeholder="例: 1200" inputmode="numeric">
+        </div>
+        <div class="god-btns">
+          <button class="god-calc" onclick="calculateBase()">計算する</button>
+          <button class="god-clear" onclick="clearFields()">クリア</button>
+        </div>
+        <div id="error-msg" class="god-error">数値を入れて正しく入力してください。</div>
+        <div id="result" class="god-result">
+          <div class="god-row">
+            <span>推定使用枚数 (b):</span>
+            <span id="investment-val">- 枚</span>
+          </div>
+          <div class="god-row">
+            <span>50枚使用回数 (c):</span>
+            <span id="units-val">- 回</span>
+          </div>
+          <div class="god-main">
+            ベース: <span id="base-val">0.00</span> G / 50枚
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">コピー完了しました！</div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-target="tab-juggler" data-title="ジャグラー合算計算">
+      <span class="icon">🤡</span><span>ジャグラー</span>
+    </button>
+    <button data-target="tab-medal" data-title="メダル調整計算ツール">
+      <span class="icon">🪙</span><span>メダル調整</span>
+    </button>
+    <button data-target="tab-shushi" data-title="収支計算ツール">
+      <span class="icon">💰</span><span>収支計算</span>
+    </button>
+    <button data-target="tab-god" data-title="GOD 神々の軌跡 ベース計算">
+      <span class="icon">⚡</span><span>GOD</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'slot_tools_state_v1';
+
+    const FIELD_IDS = [
+      'src',
+      'mochimedal',
+      'shop1', 'receive1', 'cash1', 'ic1_1', 'ic2_1', 'exchange1',
+      'shop2', 'receive2', 'cash2', 'ic1_2', 'ic2_2', 'exchange2',
+      'payout', 'diff', 'games'
+    ];
+
+    function loadStorageState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStorageState(patch) {
+      try {
+        const current = loadStorageState();
+        const next = Object.assign({}, current, patch);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (e) {
+        // ストレージ制限時は無視
+      }
+    }
+
+    function persistAllFields() {
+      const fields = {};
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) fields[id] = el.value;
+      });
+      saveStorageState({ fields });
+    }
+
+    function restoreFields() {
+      const state = loadStorageState();
+      const fields = state.fields || {};
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && Object.prototype.hasOwnProperty.call(fields, id)) {
+          el.value = fields[id];
+        }
+      });
+      return state.activeTab || null;
+    }
+
+    function activateTab(targetId, titleText, persist = true) {
+      const navButtons = document.querySelectorAll('nav.bottom-nav button');
+      const panels = document.querySelectorAll('.tab-panel');
+      const pageTitle = document.getElementById('page-title');
+
+      let matchedBtn = null;
+      navButtons.forEach(btn => {
+        const isMatch = btn.dataset.target === targetId;
+        btn.classList.toggle('active', isMatch);
+        if (isMatch) matchedBtn = btn;
+      });
+
+      panels.forEach(p => {
+        p.classList.toggle('active', p.id === targetId);
+      });
+
+      pageTitle.textContent = titleText || (matchedBtn ? matchedBtn.dataset.title : 'スロット計算ツールまとめ');
+
+      if (persist) {
+        saveStorageState({ activeTab: targetId, activeTitle: pageTitle.textContent });
+      }
+    }
+
+    document.querySelectorAll('nav.bottom-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.target, btn.dataset.title, true);
+      });
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    // 1. ジャグラー合算計算
+    const src = document.getElementById('src');
+    const out = document.getElementById('out');
+
+    function ceilDiv(a, b) {
+      return b ? Math.ceil(a / b) : 0;
+    }
+
+    function parseLine(line) {
+      line = line.trim();
+      if (!line) return null;
+
+      let m = line.match(/^(\d+)\.(\d+)\s*1\/(\d+)$/);
+      if (m) {
+        const b = +m[1], r = +m[2], comp = +m[3];
+        const g = comp * (b + r);
+        return { g, b, r };
+      }
+
+      m = line.match(/^(\d+)\.(\d+)\.(\d+)$/);
+      if (m) {
+        const a = +m[1], b = +m[2], c = +m[3];
+        if (a >= 100) return { g: a, b: b, r: c };
+        return { g: c, b: a, r: b };
+      }
+
+      return 'error';
+    }
+
+    function calcJuggler() {
+      const lines = src.value.split(/\r?\n/);
+      const rows = [];
+      let tg = 0, tb = 0, tr = 0;
+      const errs = [];
+
+      lines.forEach((line, i) => {
+        const p = parseLine(line);
+        if (p === null) return;
+        if (p === 'error') {
+          errs.push((i + 1) + '行目');
+          return;
+        }
+        rows.push(
+          p.g.toLocaleString() + '.' + p.b + '.' + p.r +
+          ' B1/' + ceilDiv(p.g, p.b) +
+          ' R1/' + ceilDiv(p.g, p.r)
+        );
+        tg += p.g;
+        tb += p.b;
+        tr += p.r;
+      });
+
+      let txt = '';
+      if (errs.length) {
+        txt += '【入力エラー】 ' + errs.join('、') + ' の形式を確認してください。\n\n';
+      }
+      if (rows.length) {
+        txt += rows.join('\n') + '\n\n';
+        const hit = tb + tr;
+        txt += rows.length + '台トータル\n';
+        txt += '総回転数：' + tg.toLocaleString() + 'G\n';
+        txt += 'BIG：' + tb + '\n';
+        txt += 'REG：' + tr + '\n';
+        txt += '総当たり：' + hit + '\n';
+        txt += 'トータル合算：1/' + ceilDiv(tg, hit) + '\n';
+        txt += 'BIG確率：1/' + ceilDiv(tg, tb) + '\n';
+        txt += 'REG確率：1/' + ceilDiv(tg, tr);
+      }
+      out.textContent = txt;
+    }
+
+    src.addEventListener('input', () => {
+      calcJuggler();
+      persistAllFields();
+    });
+
+    async function copyJugglerResult() {
+      if (!out.textContent.trim()) return;
+      await navigator.clipboard.writeText(out.textContent);
+      showToast('コピーしました');
+    }
+
+    function clearJuggler() {
+      src.value = '';
+      calcJuggler();
+      persistAllFields();
+    }
+
+    // 2. メダル調整計算ツール
+    function calculateMedalLogic(mochimedal) {
+      const b3 = Number(mochimedal);
+      if (isNaN(b3) || b3 <= 0) return { hankan: 0, chosei: 0 };
+      const count = Math.floor(b3 / 51.52);
+      const hankan = Math.floor(count * 51.52 + 2);
+      const chosei = hankan - b3;
+      return { hankan, chosei };
+    }
+
+    function doCalcMedal() {
+      const val = document.getElementById('mochimedal').value;
+      if (!val) return;
+      const btn = document.getElementById('medal-btn');
+      btn.innerText = '計算中...';
+      btn.disabled = true;
+
+      const result = calculateMedalLogic(val);
+      document.getElementById('hankan').innerText = result.hankan.toLocaleString();
+      const choseiEl = document.getElementById('chosei');
+      choseiEl.innerText = result.chosei.toLocaleString();
+      choseiEl.className = 'medal-highlight' + (result.chosei < 0 ? ' minus' : result.chosei > 0 ? ' plus' : '');
+
+      persistAllFields();
+      btn.innerText = '計算する';
+      btn.disabled = false;
+    }
+
+    // 3. 収支計算ツール
+    function calc1() {
+      const rec = parseInt(document.getElementById('receive1').value) || 0;
+      const cash = parseInt(document.getElementById('cash1').value) || 0;
+      const ic1 = parseInt(document.getElementById('ic1_1').value) || 0;
+      const ic2 = parseInt(document.getElementById('ic2_1').value) || 0;
+      const ex = parseInt(document.getElementById('exchange1').value) || 0;
+
+      const total = cash + ic1 + ic2 + ex;
+      const use = rec - (total - ex);
+      const hasAny = document.getElementById('receive1').value !== '' || document.getElementById('cash1').value !== '' ||
+        document.getElementById('ic1_1').value !== '' || document.getElementById('ic2_1').value !== '' ||
+        document.getElementById('exchange1').value !== '';
+
+      document.getElementById('use1').innerText = !hasAny ? '' : use.toLocaleString();
+      document.getElementById('total1').innerText = !hasAny ? '' : total.toLocaleString();
+      persistAllFields();
+    }
+
+    function clearAll1() {
+      ['shop1', 'receive1', 'cash1', 'ic1_1', 'ic2_1', 'exchange1'].forEach(id => document.getElementById(id).value = '');
+      calc1();
+    }
+
+    function copy1() {
+      const getVal = (id) => parseInt(document.getElementById(id).value) || 0;
+      const shop = document.getElementById('shop1').value.trim();
+      const r = getVal('receive1');
+      const u = parseInt(document.getElementById('use1').innerText.replace(/,/g, '')) || 0;
+      const c = getVal('cash1');
+      const i1 = getVal('ic1_1');
+      const i2 = getVal('ic2_1');
+      const e = getVal('exchange1');
+      const t = parseInt(document.getElementById('total1').innerText.replace(/,/g, '')) || 0;
+
+      const lines = ['【収支報告】'];
+      if (shop) lines.push(`店名: ${shop}`);
+      lines.push(`受け取り: ${r}`, `使用: ${u}`);
+      if (c > 0) lines.push(`現金残: ${c}`);
+      if (i1 > 0) lines.push(`IC残1: ${i1}`);
+      if (i2 > 0) lines.push(`IC残2: ${i2}`);
+      if (e > 0) lines.push(`換金: ${e}`);
+      lines.push(`持ち: ${t}`);
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
+    }
+
+    function calc2() {
+      const rec = parseInt(document.getElementById('receive2').value) || 0;
+      const cash = parseInt(document.getElementById('cash2').value) || 0;
+      const ic1 = parseInt(document.getElementById('ic1_2').value) || 0;
+      const ic2 = parseInt(document.getElementById('ic2_2').value) || 0;
+      const ex = parseInt(document.getElementById('exchange2').value) || 0;
+
+      const total = cash + ic1 + ic2 + ex;
+      const use = rec - (total - ex);
+      const hasAny = document.getElementById('receive2').value !== '' || document.getElementById('cash2').value !== '' ||
+        document.getElementById('ic1_2').value !== '' || document.getElementById('ic2_2').value !== '' ||
+        document.getElementById('exchange2').value !== '';
+
+      document.getElementById('use2').innerText = !hasAny ? '' : use.toLocaleString();
+      document.getElementById('total2').innerText = !hasAny ? '' : total.toLocaleString();
+      persistAllFields();
+    }
+
+    function clearAll2() {
+      ['shop2', 'receive2', 'cash2', 'ic1_2', 'ic2_2', 'exchange2'].forEach(id => document.getElementById(id).value = '');
+      calc2();
+    }
+
+    function copy2() {
+      const getVal = (id) => parseInt(document.getElementById(id).value) || 0;
+      const shop = document.getElementById('shop2').value.trim();
+      const r = getVal('receive2');
+      const u = parseInt(document.getElementById('use2').innerText.replace(/,/g, '')) || 0;
+      const c = getVal('cash2');
+      const i1 = getVal('ic1_2');
+      const i2 = getVal('ic2_2');
+      const e = getVal('exchange2');
+      const t = parseInt(document.getElementById('total2').innerText.replace(/,/g, '')) || 0;
+
+      const lines = ['【収支報告】'];
+      if (shop) lines.push(`店名: ${shop}`);
+      lines.push(`持ち: ${r}`, `使用: ${u}`);
+      if (c > 0) lines.push(`現金残: ${c}`);
+      if (i1 > 0) lines.push(`IC残1: ${i1}`);
+      if (i2 > 0) lines.push(`IC残2: ${i2}`);
+      if (e > 0) lines.push(`換金: ${e}`);
+      lines.push(`持ち: ${t}`);
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
+    }
+
+    // 4. GOD 神々の軌跡 ベース計算
+    function calculateBase() {
+      const payout = parseFloat(document.getElementById('payout').value) || 0;
+      let diffRaw = document.getElementById('diff').value.trim();
+      diffRaw = diffRaw.replace(/−|ー|―/g, '-').replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(s) {
+        return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+      });
+
+      const games = parseFloat(document.getElementById('games').value) || 0;
+      const errorMsg = document.getElementById('error-msg');
+      const resultBox = document.getElementById('result');
+
+      if (diffRaw === '' || isNaN(parseFloat(diffRaw)) || games <= 0) {
+        errorMsg.style.display = 'block';
+        resultBox.style.display = 'none';
+        return;
+      }
+      errorMsg.style.display = 'none';
+
+      const diff = parseFloat(diffRaw);
+      const investment = payout - diff;
+
+      if (investment <= 0) {
+        alert('投資枚数が0以下になります。獲得枚数と差枚を確認してください。');
+        return;
+      }
+
+      const units = investment / 50;
+      const base = games / units;
+
+      document.getElementById('investment-val').textContent = investment.toLocaleString() + ' 枚';
+      document.getElementById('units-val').textContent = units.toFixed(2) + ' 回';
+      document.getElementById('base-val').textContent = base.toFixed(2);
+      resultBox.style.display = 'block';
+      persistAllFields();
+    }
+
+    function clearFields() {
+      document.getElementById('payout').value = '';
+      document.getElementById('diff').value = '';
+      document.getElementById('games').value = '';
+      document.getElementById('error-msg').style.display = 'none';
+      document.getElementById('result').style.display = 'none';
+      persistAllFields();
+    }
+
+    ['shop1', 'shop2', 'mochimedal', 'payout', 'diff', 'games'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', persistAllFields);
+    });
+
+    const savedTab = restoreFields();
+    const savedState = loadStorageState();
+    if (savedTab) {
+      activateTab(savedTab, savedState.activeTitle, false);
+    }
+    calcJuggler();
+    calc1();
+    calc2();
+    if (document.getElementById('mochimedal').value) {
+      const r = calculateMedalLogic(document.getElementById('mochimedal').value);
+      document.getElementById('hankan').innerText = r.hankan.toLocaleString();
+      const choseiEl = document.getElementById('chosei');
+      choseiEl.innerText = r.chosei.toLocaleString();
+      choseiEl.className = 'medal-highlight' + (r.chosei < 0 ? ' minus' : r.chosei > 0 ? ' plus' : '');
+    }
+  </script>
+</body>
+</html>
