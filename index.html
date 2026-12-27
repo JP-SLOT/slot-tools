@@ -79,7 +79,7 @@
     .memo-tab {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 0;
       background: #1a1d24;
       color: var(--muted);
       border: 1px solid #444;
@@ -95,6 +95,10 @@
       background: var(--accent-dark);
       color: #fff;
       border-color: var(--accent);
+    }
+    .memo-tab-label {
+      margin-right: 10px;
+      white-space: pre;
     }
     .memo-tab-del {
       font-size: 13px;
@@ -640,7 +644,7 @@
       <div class="shushi-box">
         <h2>メイン計算</h2>
         <table class="shushi-table">
-          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop1" placeholder="例: メガフェイス淀川"></td></tr>
+          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop1" placeholder=""></td></tr>
           <tr><td>受け取り</td><td><input type="number" inputmode="numeric" id="receive1" oninput="calc1()"></td></tr>
           <tr><td>使用</td><td id="use1" class="shushi-auto"></td></tr>
           <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash1" oninput="calc1()"></td></tr>
@@ -656,7 +660,7 @@
 
         <h2>店舗移動用</h2>
         <table class="shushi-table">
-          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop2" placeholder="例: 123難波"></td></tr>
+          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop2" placeholder=""></td></tr>
           <tr><td>持ち</td><td><input type="number" inputmode="numeric" id="receive2" oninput="calc2()"></td></tr>
           <tr><td>使用</td><td id="use2" class="shushi-auto"></td></tr>
           <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash2" oninput="calc2()"></td></tr>
@@ -755,7 +759,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'slot_tools_state_v1';
+    const STORAGE_KEY = 'slot_tools_state_v2';
     const DOUBLE_TAP_WINDOW_MS = 1500;
 
     const FIELD_IDS = [
@@ -768,13 +772,13 @@
 
     const DEFAULT_FINAL_STATE = {
       plus: [
-        { label: 'JP持ち', amount: '201,450' },
-        { label: 'おが持ち', amount: '50,000' },
+        { label: '', amount: '' },
+        { label: '', amount: '' },
         { label: '', amount: '' }
       ],
       minus: [
-        { label: 'JP日当', amount: '9,800' },
-        { label: 'すけへ', amount: '190,000' },
+        { label: '', amount: '' },
+        { label: '', amount: '' },
         { label: '', amount: '' }
       ]
     };
@@ -947,7 +951,12 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'memo-tab' + (idx === memoState.activeIndex ? ' active' : '');
-        btn.textContent = String(idx + 1);
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'memo-tab-label';
+        labelSpan.textContent = `${idx + 1} `;
+        btn.appendChild(labelSpan);
+
         btn.addEventListener('click', () => {
           clearArmedDelete();
           flushPendingTypingUndo();
@@ -1544,10 +1553,7 @@
     }
 
     function clearFinal() {
-      finalState = {
-        plus: [{ label: '', amount: '' }],
-        minus: [{ label: '', amount: '' }]
-      };
+      finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE));
       renderFinal();
     }
 
