@@ -28,7 +28,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     header.app-header {
@@ -53,6 +53,35 @@
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
+    /* 共通サブ切替（ジャグラー / 北斗） */
+    .sub-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #141c2f;
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 12px;
+    }
+    .sub-switch-btn {
+      padding: 11px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sub-switch-btn.active {
+      background: var(--accent-dark);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+    }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
 
     /* 1. メモ帳 */
     .memo-box {
@@ -127,8 +156,8 @@
     }
     .memo-textarea {
       width: 100%;
-      height: 460px;
-      min-height: 360px;
+      height: 440px;
+      min-height: 320px;
       font-size: 16px;
       padding: 12px;
       border-radius: 8px;
@@ -176,12 +205,7 @@
       align-items: center;
     }
     .memo-manage-body { margin-top: 10px; }
-    .memo-manage-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .memo-manage-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .memo-mini-btn {
       background: #333;
       color: #f1f5f9;
@@ -229,35 +253,7 @@
     }
     .memo-snap-btn.restore { background: var(--accent-dark); }
 
-    /* 2. ジャグラー（合算計算 / ブドウ逆算 切替） */
-    .jg-mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-      background: #141c2f;
-      border: 1px solid var(--border);
-      padding: 5px;
-      border-radius: 12px;
-    }
-    .jg-mode-btn {
-      padding: 11px 10px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .jg-mode-btn.active {
-      background: var(--accent-dark);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
-    }
-    .jg-subpanel { display: none; }
-    .jg-subpanel.active { display: block; }
-
+    /* 2-A. ジャグラー合算計算 */
     .jg-box {
       background: #2a2a2a;
       border: 1px solid #444;
@@ -268,8 +264,8 @@
     .jg-small { color: #b0b8c4; font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
     .jg-textarea {
       width: 100%;
-      height: 340px;
-      min-height: 300px;
+      height: 300px;
+      min-height: 240px;
       font-size: 16px;
       padding: 12px;
       border-radius: 8px;
@@ -304,9 +300,8 @@
       min-height: 60px;
     }
 
-    /* ブドウ逆算ツール（名前空間分離） */
+    /* 2-B. ブドウ逆算ツール */
     .grape-wrap {
-      --g-bg: #050308;
       --g-card: #14101d;
       --g-ink: #f7f5fa;
       --g-sub: #c9c2d6;
@@ -324,13 +319,8 @@
       --g-neon: 0 0 14px rgba(217, 70, 239, 0.35);
       color: var(--g-ink);
     }
-    .grape-head-title { font-size: 1.2rem; margin: 2px 0 4px; letter-spacing: 0.02em; }
-    .grape-head-title .g {
-      background: var(--g-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    .grape-head-title { font-size: 1.2rem; margin: 2px 0 4px; }
+    .grape-head-title .g { background: var(--g-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .grape-lead { color: var(--g-sub); font-size: 0.82rem; margin: 0 0 12px; line-height: 1.5; }
     .grape-card {
       background: var(--g-card);
@@ -338,7 +328,6 @@
       border-radius: 14px;
       padding: 13px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     }
     .grape-card h3 { font-size: 0.94rem; margin: 0 0 10px; }
     .grape-card h3 .note { color: var(--g-sub); font-weight: 400; font-size: 0.76rem; margin-left: 6px; }
@@ -352,32 +341,18 @@
       padding: 6px 1px;
       font-size: 0.72rem;
       font-weight: 700;
-      line-height: 1.2;
       cursor: pointer;
       min-height: 48px;
       white-space: nowrap;
-      letter-spacing: -0.02em;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 1px;
     }
-    .grape-machines button small {
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: var(--g-grape);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-    .grape-machines button.on {
-      background: var(--g-grad-btn);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: var(--g-neon);
-    }
+    .grape-machines button small { font-size: 0.6rem; color: var(--g-grape); font-variant-numeric: tabular-nums; }
+    .grape-machines button.on { background: var(--g-grad-btn); border-color: transparent; color: #fff; box-shadow: var(--g-neon); }
     .grape-machines button.on small { color: rgba(255, 255, 255, 0.9); }
-
     .grape-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grape-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--g-sub); margin-bottom: 5px; }
     .grape-field.wide { grid-column: 1 / -1; }
@@ -396,16 +371,10 @@
       font-variant-numeric: tabular-nums;
       min-height: 52px;
     }
-    .grape-wrap input:focus {
-      outline: 2.5px solid var(--g-grape2);
-      outline-offset: 1px;
-      border-color: transparent;
-      box-shadow: var(--g-neon);
-    }
     .grape-unit { align-self: center; color: var(--g-sub); font-weight: 700; font-size: 0.84rem; }
-    .grape-step {
+    .grape-step, .grape-sign {
       appearance: none;
-      width: 42px;
+      width: 44px;
       flex: none;
       border: 1.5px solid var(--g-line);
       background: var(--g-chip);
@@ -416,20 +385,7 @@
       cursor: pointer;
       min-height: 52px;
     }
-    .grape-step:active { background: var(--g-bar); }
-    .grape-sign {
-      appearance: none;
-      width: 50px;
-      flex: none;
-      border: 1.5px solid var(--g-line);
-      background: var(--g-chip);
-      border-radius: 12px;
-      font-size: 1.3rem;
-      font-weight: 900;
-      cursor: pointer;
-      min-height: 52px;
-      color: var(--g-green);
-    }
+    .grape-sign { width: 50px; color: var(--g-green); }
     .grape-sign.minus { color: var(--g-red); }
     .grape-quick { display: flex; gap: 6px; margin-top: 6px; }
     .grape-quick button {
@@ -490,12 +446,11 @@
       font-weight: 900;
       cursor: pointer;
       min-height: 48px;
-      box-shadow: var(--g-neon);
     }
-    .grape-actions button.sub { background: transparent; border-color: #a855f7; color: var(--g-grape); box-shadow: none; }
-    .grape-actions button:disabled { border-color: var(--g-line); background: var(--g-chip); color: #8b8499; cursor: default; box-shadow: none; }
+    .grape-actions button.sub { background: transparent; border-color: #a855f7; color: var(--g-grape); }
+    .grape-actions button:disabled { border-color: var(--g-line); background: var(--g-chip); color: #8b8499; cursor: default; }
     .grape-status { min-height: 1.3em; margin-top: 7px; font-size: 0.8rem; font-weight: 700; color: var(--g-green); text-align: center; }
-    .grape-hist-empty { color: var(--g-sub); font-size: 0.84rem; line-height: 1.6; margin: 0; }
+    .grape-hist-empty { color: var(--g-sub); font-size: 0.84rem; margin: 0; }
     .grape-hist-list { display: grid; gap: 8px; }
     .grape-hist-item { display: flex; align-items: stretch; gap: 6px; }
     .grape-hist-main {
@@ -514,7 +469,7 @@
     .grape-hist-main .t { font-size: 0.72rem; font-weight: 800; color: var(--g-sub); }
     .grape-hist-main .m { font-size: 0.9rem; font-weight: 900; }
     .grape-hist-main .m .gp { color: var(--g-grape); }
-    .grape-hist-main .d { font-size: 0.76rem; color: var(--g-sub); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .grape-hist-main .d { font-size: 0.76rem; color: var(--g-sub); font-variant-numeric: tabular-nums; }
     .grape-hist-btn {
       flex: none;
       width: 50px;
@@ -527,253 +482,239 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .grape-hist-clear {
-      width: 100%;
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--g-sub);
-      padding: 10px 0 2px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .grape-hist-clear { width: 100%; appearance: none; border: 0; background: transparent; color: var(--g-sub); padding: 10px 0 2px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .grape-result { position: relative; overflow: hidden; }
-    .grape-result::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--g-grad); box-shadow: var(--g-neon); }
+    .grape-result::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--g-grad); }
     .grape-bigprob { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .grape-bigprob .lab { font-size: 0.84rem; font-weight: 800; color: var(--g-sub); }
-    .grape-bigprob .val {
-      font-size: 2.5rem;
-      font-weight: 900;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      background: var(--g-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    .grape-bigprob .val { font-size: 2.5rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; background: var(--g-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .grape-bigprob .cnt { font-size: 0.92rem; font-weight: 700; color: var(--g-sub); }
     .grape-range { color: var(--g-sub); font-size: 0.78rem; margin-top: 5px; line-height: 1.5; }
     .grape-verdict { margin-top: 10px; background: var(--g-chip); border-radius: 12px; padding: 11px 12px; font-size: 0.95rem; font-weight: 800; line-height: 1.55; }
     .grape-verdict b { color: var(--g-pink); }
     .grape-verdict .sub2 { display: block; font-size: 0.78rem; font-weight: 600; color: var(--g-sub); }
-    .grape-warn {
-      margin-top: 10px;
-      background: rgba(217, 43, 58, 0.12);
-      border: 1px solid var(--g-red);
-      color: var(--g-red);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      line-height: 1.5;
-      display: none;
-    }
+    .grape-warn { margin-top: 10px; background: rgba(217, 43, 58, 0.12); border: 1px solid var(--g-red); color: var(--g-red); border-radius: 12px; padding: 10px 12px; font-size: 0.83rem; font-weight: 700; display: none; }
     .grape-empty { color: var(--g-sub); font-size: 0.88rem; line-height: 1.7; text-align: center; padding: 12px 4px; }
     .grape-bars { display: grid; gap: 7px; margin-top: 4px; }
     .grape-bar-row { display: grid; grid-template-columns: 50px 1fr 56px; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
     .grape-bar-row .sl { font-weight: 800; font-size: 0.88rem; }
     .grape-bar-track { height: 20px; background: var(--g-bar); border-radius: 7px; overflow: hidden; }
     .grape-bar-fill { height: 100%; width: 0; border-radius: 7px; background: #7c6f99; transition: width 0.35s ease; }
-    .grape-bar-row.top .grape-bar-fill { background: var(--g-grad); box-shadow: var(--g-neon); }
+    .grape-bar-row.top .grape-bar-fill { background: var(--g-grad); }
     .grape-bar-row.top .sl { color: var(--g-grape); }
     .grape-bar-row .pct { text-align: right; font-weight: 800; font-size: 0.92rem; }
     .grape-bar-row .theory { grid-column: 2 / 4; color: var(--g-sub); font-size: 0.7rem; margin-top: -3px; }
     .grape-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-top: 12px; }
     .grape-stats .st { background: var(--g-chip); border-radius: 10px; padding: 7px 4px; }
     .grape-stats .st .l { font-size: 0.68rem; font-weight: 800; color: var(--g-sub); }
-    .grape-stats .st .v { font-size: 0.98rem; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 1px; }
-    .grape-stats .st .c { font-size: 0.68rem; color: var(--g-sub); font-variant-numeric: tabular-nums; }
+    .grape-stats .st .v { font-size: 0.98rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .grape-stats .st .c { font-size: 0.68rem; color: var(--g-sub); }
     .grape-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
     .grape-table th, .grape-table td { padding: 7px 3px; text-align: right; border-bottom: 1px solid var(--g-line); }
     .grape-table th:first-child, .grape-table td:first-child { text-align: left; font-weight: 800; }
     .grape-table th { color: var(--g-sub); font-size: 0.72rem; }
     .grape-table tr.near td { background: var(--g-chip); }
     .grape-table tr.near td:first-child { color: var(--g-grape); }
-    .grape-foot { color: var(--g-sub); font-size: 0.75rem; line-height: 1.7; padding: 2px 4px; }
-    .grape-foot a { color: var(--g-grape); font-weight: 700; }
 
-    /* 3. メダル調整計算ツール */
-    .medal-card {
-      background: #ffffff;
-      color: #222222;
-      padding: 24px;
+    /* 3-A. 北斗 初当たり計算ツール */
+    .hk-rb-box {
+      background: #131926;
+      border: 1px solid #263147;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      text-align: center;
-    }
-    .medal-card h2 { margin: 0 0 18px; font-size: 20px; color: #222; }
-    .medal-input {
-      width: 100%;
       padding: 14px;
-      font-size: 18px;
-      border: 2px solid #ddd;
-      border-radius: 8px;
-      text-align: center;
-      margin-bottom: 14px;
-      color: #111;
-      background: #fff;
     }
-    .medal-input:focus { border-color: #28a745; outline: none; }
-    .medal-btn {
-      width: 100%;
-      padding: 14px;
-      background: #28a745;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .medal-btn:active { background: #218838; }
-    .medal-btn:disabled { opacity: 0.6; }
-    .medal-result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #f8f9fa;
-      border-radius: 8px;
-      border: 1px solid #e9ecef;
-      text-align: left;
-    }
-    .medal-row {
+    .hk-rb-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin: 10px 0;
-      font-size: 16px;
-      color: #495057;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .medal-highlight { font-weight: 700; font-size: 24px; color: #000; }
-    .medal-highlight.minus { color: #dc3545; }
-    .medal-highlight.plus { color: #007bff; }
-
-    /* 4. 収支計算ツール */
-    .shushi-box { background: #2a2a2a; padding: 15px; border-radius: 12px; border: 1px solid #444; }
-    .shushi-box h2 {
-      font-size: 16px;
-      color: #aaa;
-      margin: 18px 0 6px;
-      border-bottom: 1px solid #444;
-      padding-bottom: 5px;
-    }
-    .shushi-box h2:first-child { margin-top: 0; }
-    .shushi-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
-    .shushi-table td { font-size: 16px; color: #ccc; }
-    .shushi-table td:first-child { width: 92px; }
-    .shushi-table input {
-      width: 100%;
-      padding: 12px;
-      background: #333;
-      border: 1px solid #444;
-      color: #fff;
-      border-radius: 8px;
-      text-align: right;
-      font-size: 18px;
-    }
-    .shushi-table input.shop-input {
-      text-align: left;
-      font-size: 16px;
-    }
-    .shushi-auto {
-      text-align: right;
-      font-weight: 700;
-      color: #ffd700;
-      font-size: 18px;
-      padding: 12px;
-      background: #333;
-      border-radius: 8px;
-      min-height: 46px;
-    }
-    .shushi-btns { display: flex; gap: 10px; margin-top: 10px; }
-    .shushi-btns button {
-      flex: 1;
-      padding: 14px;
-      border: none;
-      color: #fff;
-      font-weight: 700;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-    .shushi-copy { background: #e67e22; }
-    .shushi-clear { background: #555; }
-
-    /* 最終収支・残金計算 */
-    .final-subhead {
+    .hk-rb-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: #f9fafb; }
+    .hk-coef-box {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 13px;
-      color: #aaa;
-      margin: 10px 0 6px;
-    }
-    .final-subhead span:last-child {
-      font-variant-numeric: tabular-nums;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-    .final-row {
-      display: grid;
-      grid-template-columns: 1fr 124px 36px;
       gap: 8px;
-      margin-bottom: 8px;
+      background: #0b0f19;
+      border: 1px solid #263147;
+      border-radius: 10px;
+      padding: 5px 10px;
     }
-    .final-row input {
-      width: 100%;
-      padding: 11px 10px;
-      background: #333;
-      border: 1px solid #444;
-      color: #fff;
-      border-radius: 8px;
-      font-size: 16px;
-      font-variant-numeric: tabular-nums;
-    }
-    .final-row input.final-amount {
-      text-align: right;
-    }
-    .final-del {
-      background: #444;
-      color: #cbd5e1;
-      border: none;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-      padding: 0;
-    }
-    .final-add {
-      width: 100%;
-      padding: 8px;
-      background: #333;
-      color: #cbd5e1;
-      border: 1px dashed #555;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 4px;
-    }
-    .final-total-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: #333;
-      border-radius: 8px;
-      font-size: 16px;
+    .hk-coef-label { font-size: 0.72rem; font-weight: 700; color: #9ca3af; }
+    .hk-coef-input {
+      width: 54px;
+      background: #131926;
+      border: 1px solid #263147;
+      border-radius: 6px;
+      color: #38bdf8;
+      font-size: 0.9rem;
       font-weight: 700;
+      text-align: center;
+      padding: 3px 4px;
     }
-    .final-total-val {
-      font-size: 22px;
-      color: #ffd700;
+    .hk-note-box {
+      background: #0b0f19;
+      border: 1px solid #263147;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+    .hk-textarea {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid #263147;
+      border-radius: 10px;
+      padding: 11px;
+      color: #f3f4f6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .hk-input-actions { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+    .hk-skip-status { font-size: 0.72rem; color: #fbbf24; }
+    .hk-clear-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hk-table-card { background: #0e1420; border: 1px solid #263147; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+    .hk-table-scroll { overflow-x: auto; }
+    .hk-table { width: 100%; border-collapse: collapse; }
+    .hk-table th, .hk-table td {
+      padding: 8px 6px;
+      font-size: 0.8rem;
+      border-bottom: 1px solid #1d2638;
+      text-align: right;
+      white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .final-total-val.neg {
-      color: var(--minus);
-    }
+    .hk-table th { color: #9ca3af; font-size: 0.7rem; background: #0b0f19; }
+    .hk-table .col-idx { text-align: center; color: #6b7280; width: 32px; }
+    .hk-table .col-rb { color: #a7f3d0; }
+    .hk-table .col-bb { color: #fde68a; }
+    .hk-table .col-prob { color: #38bdf8; font-weight: 700; padding-right: 10px; }
+    .hk-table tr.row-warn { background: rgba(248, 113, 113, 0.14); }
+    .hk-table tr.row-warn td { color: #f87171; }
+    .hk-table tfoot tr { background: rgba(56, 189, 248, 0.08); border-top: 2px solid rgba(56, 189, 248, 0.35); }
+    .hk-table tfoot td { font-weight: 800; color: #f9fafb; }
+    .hk-copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .hk-btn { width: 100%; padding: 11px 8px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; }
+    .hk-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hk-btn-primary { background: #38bdf8; color: #0b0f19; }
+    .hk-btn-secondary { background: #1e293b; color: #38bdf8; border-color: #334155; }
+    .hk-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 0.72rem; color: #9ca3af; }
 
-    /* 5. GOD 神々の軌跡 ベース計算 */
+    /* 3-B. 北斗 直近差枚計算ツール */
+    .sm-wrap {
+      color: #f4f4f6;
+      font-variant-numeric: tabular-nums;
+    }
+    .sm-usage {
+      background: #0d0d11;
+      border: 1px solid #8f96a3;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #e3e6ec;
+      margin-bottom: 10px;
+    }
+    .sm-usage p { margin: 2px 0; display: flex; gap: 7px; }
+    .sm-num {
+      flex: 0 0 auto;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #e10600;
+      color: #fff;
+      font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .sm-hot { color: #ff5a1a; font-weight: 800; }
+    .sm-mode-label { font-size: 14px; font-weight: 800; color: #ffb03c; margin: 4px 2px; }
+    .sm-segmented {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: #0a0a0d; border: 1px solid #8f96a3;
+      border-radius: 10px; padding: 3px; gap: 3px;
+    }
+    .sm-segmented button {
+      appearance: none; border: 0; cursor: pointer;
+      min-height: 36px; border-radius: 7px;
+      background: transparent; color: #a7adb8;
+      font-size: 14px; font-weight: 800;
+    }
+    .sm-segmented button[aria-pressed="true"] {
+      background: linear-gradient(180deg, #39c6ff, #2f7bff 52%, #0b3fa8);
+      color: #fff;
+    }
+    .sm-mode-note { margin: 5px 2px 0; font-size: 11px; color: #8f96a3; }
+    .sm-actions { display: flex; gap: 8px; margin: 8px 0; }
+    .sm-shift-btn {
+      flex: 1; appearance: none; cursor: pointer;
+      min-height: 42px; border: 1px solid #9aa1ab; border-radius: 10px;
+      background: linear-gradient(180deg, #ff7a00, #e10600 55%, #8f000b);
+      color: #fff6e6; font-size: 13px; font-weight: 800;
+    }
+    .sm-undo-btn, .sm-clear-btn {
+      appearance: none; cursor: pointer;
+      min-height: 42px; padding: 0 12px;
+      border: 1px solid #8f96a3; border-radius: 10px;
+      background: #22262d; color: #e8ebef;
+      font-size: 13px; font-weight: 800;
+    }
+    .sm-undo-btn:disabled { opacity: 0.4; cursor: default; }
+    .sm-grid {
+      border: 1px solid #8f96a3; border-radius: 10px;
+      overflow: hidden; background: rgba(13, 13, 17, 0.9);
+    }
+    .sm-row {
+      display: grid; grid-template-columns: 58px 1fr 1fr 1.25fr;
+      align-items: stretch; border-top: 1px solid #333842;
+    }
+    .sm-row:first-child { border-top: 0; }
+    .sm-row.head {
+      background: #1d1d24; font-size: 12px; font-weight: 800; color: #d8b4fe; text-align: center;
+    }
+    .sm-row.head > div { padding: 6px 2px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .sm-label {
+      background: #141419; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #c7ccd4; border-right: 1px solid #333842;
+    }
+    .sm-cell { display: flex; align-items: center; justify-content: center; padding: 3px; border-right: 1px solid #333842; }
+    .sm-cell:last-child { border-right: 0; }
+    .sm-row input {
+      width: 100%; height: 38px;
+      border: 1px solid #7d8590; border-radius: 7px;
+      background: #050506; color: #fff;
+      font-size: 16px; font-weight: 800; text-align: center; outline: none;
+    }
+    .sm-result { font-size: 13px; font-weight: 800; white-space: nowrap; color: #f4f4f6; }
+    .sm-result:empty::after { content: "—"; color: #565d68; font-weight: 400; }
+    .sm-row.reached .sm-result { color: #ff2d1a; }
+    .sm-row.beyond { opacity: 0.38; }
+    .sm-result-bar {
+      margin-top: 10px; padding: 12px 10px;
+      background: #14141a; border: 1px solid #8f96a3;
+      border-radius: 10px; text-align: center;
+    }
+    .sm-result-bar.reached { border-color: #ff2a1a; }
+    .sm-result-bar .line { font-size: 13px; color: #c7ccd4; }
+    .sm-result-bar .big { font-size: 22px; font-weight: 800; color: #fff; }
+    .sm-result-bar.reached .big { color: #ff2d1a; }
+    .sm-progress { height: 5px; border-radius: 3px; background: #26262e; margin-top: 8px; overflow: hidden; }
+    .sm-progress > div { height: 100%; width: 0%; background: linear-gradient(90deg, #7c3aed, #a855f7, #e879f9); transition: width 0.15s ease; }
+    .sm-result-bar.reached .sm-progress > div { background: linear-gradient(90deg, #8f000b, #ff2a1a, #ff7a00, #ffd23c); }
+
+    /* 4. GOD 神々の軌跡 ベース計算 */
     .god-box {
       background: #2a2a2a;
       border: 2px solid var(--gold-dark);
@@ -781,69 +722,72 @@
       padding: 20px;
       box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
     }
-    .god-box h2 {
-      text-align: center;
-      color: var(--gold);
-      font-size: 1.3rem;
-      margin: 0 0 18px;
-      border-bottom: 1px solid #444;
-      padding-bottom: 10px;
-    }
+    .god-box h2 { text-align: center; color: var(--gold); font-size: 1.3rem; margin: 0 0 18px; border-bottom: 1px solid #444; padding-bottom: 10px; }
     .god-field { margin-bottom: 16px; }
     .god-field label { display: block; font-size: 14px; color: #ccc; margin-bottom: 6px; }
-    .god-field input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #555;
-      border-radius: 6px;
-      background: #333;
-      color: #fff;
-      font-size: 17px;
-    }
-    .god-field input:focus { outline: none; border-color: var(--gold); }
+    .god-field input { width: 100%; padding: 12px; border: 1px solid #555; border-radius: 6px; background: #333; color: #fff; font-size: 17px; }
     .god-btns { display: flex; gap: 10px; margin-top: 10px; }
-    .god-btns button {
-      padding: 14px;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .god-btns button { padding: 14px; border: none; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; }
     .god-calc { flex: 2; background: linear-gradient(135deg, #ffd700, #d4af37); color: #000; }
     .god-clear { flex: 1; background: #444; color: #fff; border: 1px solid #666; }
     .god-error { color: #ff6b6b; font-size: 14px; margin-top: 8px; display: none; text-align: center; }
-    .god-result {
-      margin-top: 20px;
-      padding: 16px;
-      background: #1f1f1f;
-      border-radius: 8px;
-      border-left: 4px solid var(--gold);
-      display: none;
-    }
+    .god-result { margin-top: 20px; padding: 16px; background: #1f1f1f; border-radius: 8px; border-left: 4px solid var(--gold); display: none; }
     .god-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; }
-    .god-main {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--gold);
-      text-align: center;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #444;
-    }
+    .god-main { font-size: 22px; font-weight: 700; color: var(--gold); text-align: center; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #444; }
 
-    /* 下部タブバー */
+    /* 5. メダル調整計算ツール */
+    .medal-card {
+      background: #ffffff;
+      color: #222222;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .medal-card h2 { margin: 0 0 18px; font-size: 20px; color: #222; }
+    .medal-input { width: 100%; padding: 14px; font-size: 18px; border: 2px solid #ddd; border-radius: 8px; text-align: center; margin-bottom: 14px; color: #111; background: #fff; }
+    .medal-btn { width: 100%; padding: 14px; background: #28a745; color: #fff; border: none; border-radius: 8px; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .medal-result { margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef; text-align: left; }
+    .medal-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-size: 16px; color: #495057; }
+    .medal-highlight { font-weight: 700; font-size: 24px; color: #000; }
+    .medal-highlight.minus { color: #dc3545; }
+    .medal-highlight.plus { color: #007bff; }
+
+    /* 6. 収支計算ツール */
+    .shushi-box { background: #2a2a2a; padding: 15px; border-radius: 12px; border: 1px solid #444; }
+    .shushi-box h2 { font-size: 16px; color: #aaa; margin: 18px 0 6px; border-bottom: 1px solid #444; padding-bottom: 5px; }
+    .shushi-box h2:first-child { margin-top: 0; }
+    .shushi-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+    .shushi-table td { font-size: 16px; color: #ccc; }
+    .shushi-table td:first-child { width: 92px; }
+    .shushi-table input { width: 100%; padding: 12px; background: #333; border: 1px solid #444; color: #fff; border-radius: 8px; text-align: right; font-size: 18px; }
+    .shushi-table input.shop-input { text-align: left; font-size: 16px; }
+    .shushi-auto { text-align: right; font-weight: 700; color: #ffd700; font-size: 18px; padding: 12px; background: #333; border-radius: 8px; min-height: 46px; }
+    .shushi-btns { display: flex; gap: 10px; margin-top: 10px; }
+    .shushi-btns button { flex: 1; padding: 14px; border: none; color: #fff; font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 16px; }
+    .shushi-copy { background: #e67e22; }
+    .shushi-clear { background: #555; }
+    .final-subhead { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #aaa; margin: 10px 0 6px; }
+    .final-row { display: grid; grid-template-columns: 1fr 124px 36px; gap: 8px; margin-bottom: 8px; }
+    .final-row input { width: 100%; padding: 11px 10px; background: #333; border: 1px solid #444; color: #fff; border-radius: 8px; font-size: 16px; }
+    .final-row input.final-amount { text-align: right; }
+    .final-del { background: #444; color: #cbd5e1; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; padding: 0; }
+    .final-add { width: 100%; padding: 8px; background: #333; color: #cbd5e1; border: 1px dashed #555; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 4px; }
+    .final-total-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 12px 14px; background: #333; border-radius: 8px; font-size: 16px; font-weight: 700; }
+    .final-total-val { font-size: 22px; color: #ffd700; font-variant-numeric: tabular-nums; }
+    .final-total-val.neg { color: var(--minus); }
+
+    /* 下部タブバー（6アイコン） */
     nav.bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 30;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.97);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       padding: 6px 2px env(safe-area-inset-bottom, 6px);
     }
     nav.bottom-nav button {
@@ -851,20 +795,40 @@
       border: none;
       color: var(--muted);
       font-size: 10px;
-      padding: 6px 1px;
+      padding: 4px 1px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
       cursor: pointer;
+      white-space: nowrap;
     }
-    nav.bottom-nav button .icon { font-size: 17px; line-height: 1; }
+    nav.bottom-nav button .icon {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      line-height: 1;
+    }
+    nav.bottom-nav button .nav-img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    nav.bottom-nav button .nav-img.contain {
+      object-fit: contain;
+      border-radius: 4px;
+    }
     nav.bottom-nav button.active { color: var(--accent); font-weight: 700; }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 78px;
+      bottom: 84px;
       transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.95);
       color: #fff;
@@ -920,20 +884,17 @@
 
     <!-- 2. ジャグラー（合算計算 / ブドウ逆算） -->
     <section id="tab-juggler" class="tab-panel">
-      <div class="jg-mode-switch" role="tablist" aria-label="ジャグラー機能切替">
-        <button type="button" class="jg-mode-btn active" id="jgSwitchSum" data-jg-mode="sum">合算計算</button>
-        <button type="button" class="jg-mode-btn" id="jgSwitchGrape" data-jg-mode="grape">ブドウ逆算</button>
+      <div class="sub-switch" role="tablist" aria-label="ジャグラー機能切替">
+        <button type="button" class="sub-switch-btn active" id="jgSwitchSum">合算計算</button>
+        <button type="button" class="sub-switch-btn" id="jgSwitchGrape">ブドウ逆算</button>
       </div>
 
-      <!-- 2-A. 合算計算 -->
-      <div id="jg-panel-sum" class="jg-subpanel active">
+      <div id="jg-panel-sum" class="sub-panel active">
         <div class="jg-box">
           <h2>ジャグラー合算計算</h2>
           <div class="jg-small">
             入力例（混在OK）<br>
-            17.17.3727<br>
-            3727.17.17<br>
-            17.17 1/165
+            17.17.3727 / 3727.17.17 / 17.17 1/165
           </div>
           <textarea id="src" class="jg-textarea" placeholder="17.17.3727&#10;15.11.2811&#10;13.11.2719"></textarea>
           <div class="jg-actions">
@@ -944,14 +905,13 @@
         </div>
       </div>
 
-      <!-- 2-B. ブドウ逆算ツール -->
-      <div id="jg-panel-grape" class="jg-subpanel">
+      <div id="jg-panel-grape" class="sub-panel">
         <div class="grape-wrap">
           <h2 class="grape-head-title"><span class="g">ブドウ</span>逆算ツール</h2>
-          <p class="grape-lead">ジャグラー全10機種対応。回転数・BIG・REG・差枚を入れるだけで、ブドウ確率と設定1〜6の期待度が出ます。</p>
+          <p class="grape-lead">ジャグラー全10機種対応。回転数・BIG・REG・差枚でブドウ確率と設定期待度を算出。</p>
 
           <section class="grape-card">
-            <h3>機種<span class="note">小さい数字は設定6のブドウ確率</span></h3>
+            <h3>機種<span class="note">小数字は設定6ブドウ</span></h3>
             <div class="grape-machines" id="gpMachines"></div>
           </section>
 
@@ -975,23 +935,23 @@
               <div class="grape-field">
                 <label for="gpInB">BIG回数</label>
                 <div class="grape-inrow">
-                  <button type="button" class="grape-step" data-gp-step="gpInB,-1" aria-label="BIGを1減らす">−</button>
+                  <button type="button" class="grape-step" data-gp-step="gpInB,-1">−</button>
                   <input id="gpInB" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" autocomplete="off">
-                  <button type="button" class="grape-step" data-gp-step="gpInB,1" aria-label="BIGを1増やす">＋</button>
+                  <button type="button" class="grape-step" data-gp-step="gpInB,1">＋</button>
                 </div>
               </div>
               <div class="grape-field">
                 <label for="gpInR">REG回数</label>
                 <div class="grape-inrow">
-                  <button type="button" class="grape-step" data-gp-step="gpInR,-1" aria-label="REGを1減らす">−</button>
+                  <button type="button" class="grape-step" data-gp-step="gpInR,-1">−</button>
                   <input id="gpInR" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" autocomplete="off">
-                  <button type="button" class="grape-step" data-gp-step="gpInR,1" aria-label="REGを1増やす">＋</button>
+                  <button type="button" class="grape-step" data-gp-step="gpInR,1">＋</button>
                 </div>
               </div>
               <div class="grape-field wide">
                 <label for="gpInD">差枚数（左のボタンで＋／−切替）</label>
                 <div class="grape-inrow">
-                  <button type="button" class="grape-sign" id="gpSignBtn" aria-label="差枚の符号を切り替える">＋</button>
+                  <button type="button" class="grape-sign" id="gpSignBtn">＋</button>
                   <input id="gpInD" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="例 1800" autocomplete="off">
                   <span class="grape-unit">枚</span>
                 </div>
@@ -1004,7 +964,7 @@
               </div>
             </div>
 
-            <h3 style="margin-top:14px">打ち方<span class="note">前任者がいる台はその人の打ち方で</span></h3>
+            <h3 style="margin-top:14px">打ち方</h3>
             <div class="grape-seg" id="gpModeSeg">
               <button type="button" data-mode="cherry" class="on">チェリー狙い<small>通常の基本</small></button>
               <button type="button" data-mode="free">適当打ち<small>取りこぼし多め</small></button>
@@ -1013,8 +973,6 @@
 
             <details>
               <summary>詳細設定（ブドウ抜き）</summary>
-              <p style="color:var(--g-sub);font-size:0.8rem;line-height:1.55;margin:4px 0 8px">
-                ボーナス成立後のブドウ抜き成功率です。成功1回につき約＋7枚が差枚に乗る分を差し引いて逆算します。</p>
               <div class="grape-seg" id="gpNukiSeg">
                 <button type="button" data-nuki="0" class="on">0%<small>やらない</small></button>
                 <button type="button" data-nuki="0.5">50%</button>
@@ -1025,11 +983,9 @@
 
           <section class="grape-card grape-result" id="gpResultCard">
             <h3>逆算結果<span class="note" id="gpResMachine"></span></h3>
-            <div id="gpResultBody">
-              <div class="grape-empty">回転数・BIG・REG・差枚を入力すると<br>ここにブドウ確率と設定期待度が出ます。</div>
-            </div>
+            <div id="gpResultBody"><div class="grape-empty">回転数・BIG・REG・差枚を入力すると<br>ブドウ確率と設定期待度が出ます。</div></div>
             <div class="grape-warn" id="gpWarn"></div>
-            <div class="grape-stats" id="gpStatsBox" style="display:none" aria-label="台データ確率">
+            <div class="grape-stats" id="gpStatsBox" style="display:none">
               <div class="st"><div class="l">合算</div><div class="v" id="gpStAll">-</div><div class="c" id="gpStAllC"></div></div>
               <div class="st"><div class="l">BIG</div><div class="v" id="gpStBig">-</div><div class="c" id="gpStBigC"></div></div>
               <div class="st"><div class="l">REG</div><div class="v" id="gpStReg">-</div><div class="c" id="gpStRegC"></div></div>
@@ -1038,19 +994,17 @@
               <button type="button" id="gpCopyBtn" disabled>結果をコピー</button>
               <button type="button" id="gpSaveHistBtn" class="sub" disabled>履歴に追加</button>
             </div>
-            <div class="grape-status" id="gpActStatus" aria-live="polite"></div>
+            <div class="grape-status" id="gpActStatus"></div>
           </section>
 
           <section class="grape-card" id="gpBarsCard" style="display:none">
-            <h3>設定期待度<span class="note">BIG・REG・ブドウ合算／均等配置前提</span></h3>
+            <h3>設定期待度</h3>
             <div class="grape-bars" id="gpBars"></div>
           </section>
 
           <section class="grape-card">
-            <h3>入力履歴<span class="note">タップで復元／このタブを開いている間だけ保持</span></h3>
-            <div id="gpHistBody">
-              <p class="grape-hist-empty">まだ履歴はありません。結果が出たら「履歴に追加」で残せます。</p>
-            </div>
+            <h3>入力履歴<span class="note">タブ内保持</span></h3>
+            <div id="gpHistBody"><p class="grape-hist-empty">まだ履歴はありません。</p></div>
           </section>
 
           <section class="grape-card">
@@ -1059,102 +1013,118 @@
               <thead><tr><th>設定</th><th>BIG</th><th>REG</th><th>合算</th><th>ブドウ</th></tr></thead>
               <tbody id="gpTheoryBody"></tbody>
             </table>
-            <p id="gpTheoryNote" style="color:var(--g-sub);font-size:0.74rem;margin:8px 0 0">入力すると、逆算ブドウ確率に最も近い設定の行に色が付きます。</p>
           </section>
 
           <button type="button" class="grape-clear" id="gpClearBtn">入力をクリア</button>
+        </div>
+      </div>
+    </section>
 
-          <div class="grape-foot" style="margin-top:12px">
-            <p><b>計算方法</b><br>
-            ブドウ回数 ＝（差枚 ＋ 回転数×3 − BIG払出 − REG払出 − リプレイ払出 − チェリー払出 − ベル払出 − ピエロ払出）÷ 8<br>
-            リプレイは1/7.298、チェリー・ベル・ピエロは打ち方に応じた取得率で期待値を差し引いています。設定期待度はBIG・REG・逆算ブドウ回数の尤度から算出した推定です。</p>
-            <p>解析値は<a href="https://kenslo65536.com/back-calculation/juggler-neo-im-ex.html" target="_blank" rel="noopener">けんのスロットシミュレーション</a>の公表値を参考にしています。</p>
+    <!-- 3. 北斗（初当たり確率 / 直近差枚計算） -->
+    <section id="tab-hokuto" class="tab-panel">
+      <div class="sub-switch" role="tablist" aria-label="北斗機能切替">
+        <button type="button" class="sub-switch-btn active" id="hkSwitchRb">初当たり確率</button>
+        <button type="button" class="sub-switch-btn" id="hkSwitchSamai">差枚計算</button>
+      </div>
+
+      <!-- 3-A. 初当たり計算 -->
+      <div id="hk-panel-rb" class="sub-panel active">
+        <div class="hk-rb-box">
+          <div class="hk-rb-header">
+            <h2 class="hk-rb-title">北斗初当たり計算ツール</h2>
+            <div class="hk-coef-box">
+              <label class="hk-coef-label" for="hkCoefInput">係数 (BB除外G)</label>
+              <input id="hkCoefInput" class="hk-coef-input" type="number" inputmode="decimal" min="0" step="0.5" value="9">
+            </div>
+          </div>
+          <div class="hk-note-box">
+            回転数・RB（初当たり）・BB（多い方）の順で貼り付けてください。ドット(.)・スペース・カンマ(,)・タブ区切り・全角数字に対応。先頭「h」や空行は自動スキップ。
+          </div>
+          <textarea id="hkBulkInput" class="hk-textarea" rows="6" spellcheck="false" placeholder="2819.9.42&#10;3361.10.35&#10;3529.11.33"></textarea>
+          <div class="hk-input-actions">
+            <span id="hkSkipStatus" class="hk-skip-status"></span>
+            <button id="hkClearBtn" class="hk-clear-btn" type="button">クリア</button>
+          </div>
+          <div class="hk-table-card">
+            <div class="hk-table-scroll">
+              <table class="hk-table">
+                <thead>
+                  <tr>
+                    <th class="col-idx">#</th>
+                    <th>回転数</th>
+                    <th>RB</th>
+                    <th>BB</th>
+                    <th>実質G</th>
+                    <th class="col-prob">初当たり</th>
+                  </tr>
+                </thead>
+                <tbody id="hkResultTbody">
+                  <tr><td colspan="6" style="text-align:center;color:#6b7280;padding:22px 10px;">上にデータを貼り付けると自動計算されます</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="col-idx">合計</td>
+                    <td id="hkFootG">0</td>
+                    <td id="hkFootRb" class="col-rb">0</td>
+                    <td id="hkFootBb" class="col-bb">0</td>
+                    <td id="hkFootActual">0</td>
+                    <td id="hkFootProb" class="col-prob">---</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+          <div class="hk-copy-grid">
+            <button id="hkCopyAllBtn" class="hk-btn hk-btn-primary" type="button" disabled>各台＋合計をコピー</button>
+            <button id="hkCopyShortBtn" class="hk-btn hk-btn-secondary" type="button" disabled>合算のみコピー (rb1/---)</button>
+          </div>
+          <div class="hk-summary">
+            <span>除外G (BB×<span id="hkSumCoef">9</span>): <strong id="hkSumExcluded">0G</strong></span>
+            <span>参考 単純RB確率: <strong id="hkSumRaw">---</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-B. 直近差枚計算 -->
+      <div id="hk-panel-samai" class="sub-panel">
+        <div class="sm-wrap">
+          <section class="sm-usage">
+            <p><span class="sm-num">1</span><span>直近の過去履歴から順に<b>ハマり・総獲得枚数（or連チャン数）</b>を入力</span></p>
+            <p><span class="sm-num">2</span><span>累計消化G数が<span class="sm-hot">1300G</span>に到達したら<span class="sm-hot">赤文字</span>になり、それ以上は不要</span></p>
+            <p><span class="sm-num">3</span><span>設定変更台で1300G未満なら朝イチからの累計差枚で代用可能</span></p>
+          </section>
+
+          <div class="sm-mode-label">AT中の入力方式</div>
+          <div class="sm-segmented" role="group">
+            <button type="button" id="smModeMedal" aria-pressed="true">総獲得枚数で入力</button>
+            <button type="button" id="smModeRenchan" aria-pressed="false">連チャン数で入力</button>
+          </div>
+          <p class="sm-mode-note" id="smModeNote">※総獲得枚数で入力した方が精度は高いです</p>
+
+          <div class="sm-actions">
+            <button type="button" class="sm-shift-btn" id="smShift">入力した履歴を1つ下にズラす</button>
+            <button type="button" class="sm-undo-btn" id="smUndo" disabled>↩ 戻す</button>
+            <button type="button" class="sm-clear-btn" id="smClear">クリア</button>
+          </div>
+
+          <div class="sm-grid" id="smGrid">
+            <div class="sm-row head">
+              <div>履歴</div>
+              <div>ハマり</div>
+              <div id="smDedamaHead">総獲得</div>
+              <div><span>【計算結果】</span><small style="font-size:9px;font-weight:400;">消化G・差枚</small></div>
+            </div>
+          </div>
+
+          <div class="sm-result-bar" id="smResultBar">
+            <div class="line" id="smResultLine">直近 <span class="big">—G</span> 間の推定差枚数は <span class="big">—枚</span> です</div>
+            <div class="sm-progress"><div id="smProgressFill"></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. メダル調整計算ツール -->
-    <section id="tab-medal" class="tab-panel">
-      <div class="medal-card">
-        <h2>メダル調整計算ツール</h2>
-        <input type="number" class="medal-input" id="mochimedal" placeholder="持ちメダルを入力" inputmode="numeric" pattern="[0-9]*">
-        <button class="medal-btn" id="medal-btn" onclick="doCalcMedal()">計算する</button>
-        <div class="medal-result">
-          <div class="medal-row">
-            <span>換金枚数:</span>
-            <span><span id="hankan" class="medal-highlight">-</span> 枚</span>
-          </div>
-          <div class="medal-row">
-            <span>調整枚数:</span>
-            <span><span id="chosei" class="medal-highlight">-</span> 枚</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 収支計算ツール -->
-    <section id="tab-shushi" class="tab-panel">
-      <div class="shushi-box">
-        <h2>メイン計算</h2>
-        <table class="shushi-table">
-          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop1" placeholder=""></td></tr>
-          <tr><td>受け取り</td><td><input type="number" inputmode="numeric" id="receive1" oninput="calc1()"></td></tr>
-          <tr><td>使用</td><td id="use1" class="shushi-auto"></td></tr>
-          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash1" oninput="calc1()"></td></tr>
-          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_1" oninput="calc1()"></td></tr>
-          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_1" oninput="calc1()"></td></tr>
-          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange1" oninput="calc1()"></td></tr>
-          <tr><td>持ち</td><td id="total1" class="shushi-auto"></td></tr>
-        </table>
-        <div class="shushi-btns">
-          <button class="shushi-clear" onclick="clearAll1()">クリア</button>
-          <button class="shushi-copy" onclick="copy1()">コピーして報告</button>
-        </div>
-
-        <h2>店舗移動用</h2>
-        <table class="shushi-table">
-          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop2" placeholder=""></td></tr>
-          <tr><td>持ち</td><td><input type="number" inputmode="numeric" id="receive2" oninput="calc2()"></td></tr>
-          <tr><td>使用</td><td id="use2" class="shushi-auto"></td></tr>
-          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash2" oninput="calc2()"></td></tr>
-          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_2" oninput="calc2()"></td></tr>
-          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_2" oninput="calc2()"></td></tr>
-          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange2" oninput="calc2()"></td></tr>
-          <tr><td>持ち</td><td id="total2" class="shushi-auto"></td></tr>
-        </table>
-        <div class="shushi-btns">
-          <button class="shushi-clear" onclick="clearAll2()">クリア</button>
-          <button class="shushi-copy" onclick="copy2()">コピーして報告</button>
-        </div>
-
-        <h2>最終収支・残金計算</h2>
-        <div class="final-subhead">
-          <span>持ち金・プラス側</span>
-          <span id="finalPlusSub">0</span>
-        </div>
-        <div id="finalPlusRows"></div>
-        <button class="final-add" type="button" onclick="addFinalRow('plus')">＋ 項目を追加</button>
-
-        <div class="final-subhead">
-          <span>日当・渡し分（マイナス側）</span>
-          <span id="finalMinusSub">0</span>
-        </div>
-        <div id="finalMinusRows"></div>
-        <button class="final-add" type="button" onclick="addFinalRow('minus')">＋ 項目を追加</button>
-
-        <div class="final-total-bar">
-          <span>残金</span>
-          <span class="final-total-val" id="finalBalance">0</span>
-        </div>
-        <div class="shushi-btns">
-          <button class="shushi-clear" onclick="clearFinal()">クリア</button>
-          <button class="shushi-copy" onclick="copyFinal()">コピーして報告</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. GOD 神々の軌跡 ベース計算 -->
+    <!-- 4. GOD 神々の軌跡 ベース計算 -->
     <section id="tab-god" class="tab-panel">
       <div class="god-box">
         <h2>GOD 神々の軌跡 ベース計算</h2>
@@ -1176,17 +1146,74 @@
         </div>
         <div id="error-msg" class="god-error">数値を入れて正しく入力してください。</div>
         <div id="result" class="god-result">
-          <div class="god-row">
-            <span>推定使用枚数 (b):</span>
-            <span id="investment-val">- 枚</span>
-          </div>
-          <div class="god-row">
-            <span>50枚使用回数 (c):</span>
-            <span id="units-val">- 回</span>
-          </div>
-          <div class="god-main">
-            ベース: <span id="base-val">0.00</span> G / 50枚
-          </div>
+          <div class="god-row"><span>推定使用枚数 (b):</span><span id="investment-val">- 枚</span></div>
+          <div class="god-row"><span>50枚使用回数 (c):</span><span id="units-val">- 回</span></div>
+          <div class="god-main">ベース: <span id="base-val">0.00</span> G / 50枚</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. メダル調整計算ツール -->
+    <section id="tab-medal" class="tab-panel">
+      <div class="medal-card">
+        <h2>メダル調整計算ツール</h2>
+        <input type="number" class="medal-input" id="mochimedal" placeholder="持ちメダルを入力" inputmode="numeric" pattern="[0-9]*">
+        <button class="medal-btn" id="medal-btn" onclick="doCalcMedal()">計算する</button>
+        <div class="medal-result">
+          <div class="medal-row"><span>換金枚数:</span><span><span id="hankan" class="medal-highlight">-</span> 枚</span></div>
+          <div class="medal-row"><span>調整枚数:</span><span><span id="chosei" class="medal-highlight">-</span> 枚</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 収支計算ツール -->
+    <section id="tab-shushi" class="tab-panel">
+      <div class="shushi-box">
+        <h2>メイン計算</h2>
+        <table class="shushi-table">
+          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop1"></td></tr>
+          <tr><td>受け取り</td><td><input type="number" inputmode="numeric" id="receive1" oninput="calc1()"></td></tr>
+          <tr><td>使用</td><td id="use1" class="shushi-auto"></td></tr>
+          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash1" oninput="calc1()"></td></tr>
+          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_1" oninput="calc1()"></td></tr>
+          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_1" oninput="calc1()"></td></tr>
+          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange1" oninput="calc1()"></td></tr>
+          <tr><td>持ち</td><td id="total1" class="shushi-auto"></td></tr>
+        </table>
+        <div class="shushi-btns">
+          <button class="shushi-clear" onclick="clearAll1()">クリア</button>
+          <button class="shushi-copy" onclick="copy1()">コピーして報告</button>
+        </div>
+
+        <h2>店舗移動用</h2>
+        <table class="shushi-table">
+          <tr><td>店名</td><td><input type="text" class="shop-input" id="shop2"></td></tr>
+          <tr><td>持ち</td><td><input type="number" inputmode="numeric" id="receive2" oninput="calc2()"></td></tr>
+          <tr><td>使用</td><td id="use2" class="shushi-auto"></td></tr>
+          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash2" oninput="calc2()"></td></tr>
+          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_2" oninput="calc2()"></td></tr>
+          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_2" oninput="calc2()"></td></tr>
+          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange2" oninput="calc2()"></td></tr>
+          <tr><td>持ち</td><td id="total2" class="shushi-auto"></td></tr>
+        </table>
+        <div class="shushi-btns">
+          <button class="shushi-clear" onclick="clearAll2()">クリア</button>
+          <button class="shushi-copy" onclick="copy2()">コピーして報告</button>
+        </div>
+
+        <h2>最終収支・残金計算</h2>
+        <div class="final-subhead"><span>持ち金・プラス側</span><span id="finalPlusSub">0</span></div>
+        <div id="finalPlusRows"></div>
+        <button class="final-add" type="button" onclick="addFinalRow('plus')">＋ 項目を追加</button>
+
+        <div class="final-subhead"><span>日当・渡し分（マイナス側）</span><span id="finalMinusSub">0</span></div>
+        <div id="finalMinusRows"></div>
+        <button class="final-add" type="button" onclick="addFinalRow('minus')">＋ 項目を追加</button>
+
+        <div class="final-total-bar"><span>残金</span><span class="final-total-val" id="finalBalance">0</span></div>
+        <div class="shushi-btns">
+          <button class="shushi-clear" onclick="clearFinal()">クリア</button>
+          <button class="shushi-copy" onclick="copyFinal()">コピーして報告</button>
         </div>
       </div>
     </section>
@@ -1199,25 +1226,28 @@
       <span class="icon">📝</span><span>メモ帳</span>
     </button>
     <button data-target="tab-juggler" data-title="ジャグラー">
-      <span class="icon">🤡</span><span>ジャグラー</span>
+      <span class="icon"><img class="nav-img contain" src="20210913.png" alt="ジャグラー" onerror="this.replaceWith(document.createTextNode('🤡'))"></span><span>ジャグラー</span>
+    </button>
+    <button data-target="tab-hokuto" data-title="北斗">
+      <span class="icon"><img class="nav-img" src="スクリーンショット 2026-12-30 044310.webp" alt="北斗" onerror="this.replaceWith(document.createTextNode('👊'))"></span><span>北斗</span>
+    </button>
+    <button data-target="tab-god" data-title="GOD 神々の軌跡">
+      <span class="icon"><img class="nav-img" src="002.jpg" alt="GOD" onerror="this.replaceWith(document.createTextNode('⚡'))"></span><span>GOD</span>
     </button>
     <button data-target="tab-medal" data-title="メダル調整計算ツール">
-      <span class="icon">🪙</span><span>メダル調整</span>
+      <span class="icon">🪙</span><span>メダル</span>
     </button>
     <button data-target="tab-shushi" data-title="収支計算ツール">
-      <span class="icon">💰</span><span>収支計算</span>
-    </button>
-    <button data-target="tab-god" data-title="GOD 神々の軌跡 ベース計算">
-      <span class="icon">⚡</span><span>GOD</span>
+      <span class="icon">💰</span><span>収支</span>
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'slot_tools_state_v3';
+    const STORAGE_KEY = 'slot_tools_state_v4';
     const DOUBLE_TAP_WINDOW_MS = 1500;
 
     const FIELD_IDS = [
-      'src',
+      'src', 'hkBulkInput', 'hkCoefInput',
       'mochimedal',
       'shop1', 'receive1', 'cash1', 'ic1_1', 'ic2_1', 'exchange1',
       'shop2', 'receive2', 'cash2', 'ic1_2', 'ic2_2', 'exchange2',
@@ -1225,27 +1255,16 @@
     ];
 
     const DEFAULT_FINAL_STATE = {
-      plus: [
-        { label: '', amount: '' },
-        { label: '', amount: '' },
-        { label: '', amount: '' }
-      ],
-      minus: [
-        { label: '', amount: '' },
-        { label: '', amount: '' },
-        { label: '', amount: '' }
-      ]
+      plus: [{ label: '', amount: '' }, { label: '', amount: '' }, { label: '', amount: '' }],
+      minus: [{ label: '', amount: '' }, { label: '', amount: '' }, { label: '', amount: '' }]
     };
 
-    const DEFAULT_MEMO_STATE = {
-      activeIndex: 0,
-      items: ['', '', ''],
-      snapshots: []
-    };
+    const DEFAULT_MEMO_STATE = { activeIndex: 0, items: ['', '', ''], snapshots: [] };
 
     let finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE));
     let memoState = JSON.parse(JSON.stringify(DEFAULT_MEMO_STATE));
     let jugglerSubMode = 'sum';
+    let hokutoSubMode = 'rb';
     let memoUndoStack = [];
     let memoRedoStack = [];
     let lastTypingSnapshotTimer = null;
@@ -1257,36 +1276,24 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
+      } catch (e) { return {}; }
     }
-
     function saveStorageState(patch) {
       try {
-        const current = loadStorageState();
-        const next = Object.assign({}, current, patch);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, loadStorageState(), patch)));
       } catch (e) {}
     }
-
     function persistAllFields() {
       const fields = {};
-      FIELD_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) fields[id] = el.value;
-      });
-      saveStorageState({ fields, finalState, memoState, jugglerSubMode });
+      FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (el) fields[id] = el.value; });
+      saveStorageState({ fields, finalState, memoState, jugglerSubMode, hokutoSubMode });
     }
-
     function restoreFields() {
       const state = loadStorageState();
       const fields = state.fields || {};
       FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
-        if (el && Object.prototype.hasOwnProperty.call(fields, id)) {
-          el.value = fields[id];
-        }
+        if (el && Object.prototype.hasOwnProperty.call(fields, id)) el.value = fields[id];
       });
       if (state.finalState && Array.isArray(state.finalState.plus) && Array.isArray(state.finalState.minus)) {
         finalState = state.finalState;
@@ -1298,9 +1305,8 @@
           snapshots: Array.isArray(state.memoState.snapshots) ? state.memoState.snapshots.slice(0, 10) : []
         };
       }
-      if (state.jugglerSubMode === 'grape' || state.jugglerSubMode === 'sum') {
-        jugglerSubMode = state.jugglerSubMode;
-      }
+      if (state.jugglerSubMode === 'grape' || state.jugglerSubMode === 'sum') jugglerSubMode = state.jugglerSubMode;
+      if (state.hokutoSubMode === 'samai' || state.hokutoSubMode === 'rb') hokutoSubMode = state.hokutoSubMode;
       return state.activeTab || null;
     }
 
@@ -1308,29 +1314,18 @@
       const navButtons = document.querySelectorAll('nav.bottom-nav button');
       const panels = document.querySelectorAll('.tab-panel');
       const pageTitle = document.getElementById('page-title');
-
       let matchedBtn = null;
       navButtons.forEach(btn => {
         const isMatch = btn.dataset.target === targetId;
         btn.classList.toggle('active', isMatch);
         if (isMatch) matchedBtn = btn;
       });
-
-      panels.forEach(p => {
-        p.classList.toggle('active', p.id === targetId);
-      });
-
+      panels.forEach(p => p.classList.toggle('active', p.id === targetId));
       pageTitle.textContent = titleText || (matchedBtn ? matchedBtn.dataset.title : 'スロットツールまとめ');
-
-      if (persist) {
-        saveStorageState({ activeTab: targetId, activeTitle: pageTitle.textContent });
-      }
+      if (persist) saveStorageState({ activeTab: targetId, activeTitle: pageTitle.textContent });
     }
-
     document.querySelectorAll('nav.bottom-nav button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activateTab(btn.dataset.target, btn.dataset.title, true);
-      });
+      btn.addEventListener('click', () => activateTab(btn.dataset.target, btn.dataset.title, true));
     });
 
     function showToast(msg) {
@@ -1340,7 +1335,7 @@
       setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    // 1. メモ帳
+    /* 1. メモ帳 */
     const memoTabsEl = document.getElementById('memoTabs');
     const memoTextEl = document.getElementById('memoText');
     const memoUndoBtn = document.getElementById('memoUndoBtn');
@@ -1352,154 +1347,100 @@
 
     function clearArmedDelete() {
       armedDeleteIndex = null;
-      if (armedDeleteTimer) {
-        clearTimeout(armedDeleteTimer);
-        armedDeleteTimer = null;
-      }
+      if (armedDeleteTimer) { clearTimeout(armedDeleteTimer); armedDeleteTimer = null; }
     }
-
     function pushMemoUndo(entry) {
       memoUndoStack.push(entry);
       if (memoUndoStack.length > 30) memoUndoStack.shift();
       memoRedoStack = [];
       updateMemoHistoryButtons();
     }
-
     function updateMemoHistoryButtons() {
-      const uCount = memoUndoStack.length;
-      const rCount = memoRedoStack.length;
+      const uCount = memoUndoStack.length, rCount = memoRedoStack.length;
       memoUndoBtn.disabled = uCount === 0;
       memoRedoBtn.disabled = rCount === 0;
       memoUndoBtn.textContent = uCount > 0 ? `↩ 戻る(${uCount})` : '↩ 戻る';
       memoRedoBtn.textContent = rCount > 0 ? `↪ 進む(${rCount})` : '↪ 進む';
     }
-
-    function updateMemoMeta() {
-      const text = memoState.items[memoState.activeIndex] || '';
-      memoMetaEl.textContent = `${text.length}文字`;
-    }
-
+    function updateMemoMeta() { memoMetaEl.textContent = `${(memoState.items[memoState.activeIndex] || '').length}文字`; }
     function deleteMemoTabAt(idx) {
-      flushPendingTypingUndo();
-      clearArmedDelete();
+      flushPendingTypingUndo(); clearArmedDelete();
       const removedContent = memoState.items[idx] || '';
-      const prevActive = memoState.activeIndex;
       memoState.items.splice(idx, 1);
-      if (memoState.activeIndex >= memoState.items.length) {
-        memoState.activeIndex = memoState.items.length - 1;
-      }
-      pushMemoUndo({ type: 'deleteTab', index: idx, content: removedContent, prevActive });
+      if (memoState.activeIndex >= memoState.items.length) memoState.activeIndex = memoState.items.length - 1;
+      pushMemoUndo({ type: 'deleteTab', index: idx, content: removedContent });
       renderMemoTabs();
       memoTextEl.value = memoState.items[memoState.activeIndex] || '';
-      updateMemoMeta();
-      persistAllFields();
+      updateMemoMeta(); persistAllFields();
       showToast(`タブ${idx + 1}を削除（戻せます）`);
     }
-
     function renderMemoTabs() {
       memoTabsEl.innerHTML = '';
       memoState.items.forEach((_, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'memo-tab' + (idx === memoState.activeIndex ? ' active' : '');
-
         const labelSpan = document.createElement('span');
         labelSpan.className = 'memo-tab-label';
         labelSpan.textContent = `${idx + 1} `;
         btn.appendChild(labelSpan);
-
         btn.addEventListener('click', () => {
-          clearArmedDelete();
-          flushPendingTypingUndo();
+          clearArmedDelete(); flushPendingTypingUndo();
           memoState.activeIndex = idx;
           renderMemoTabs();
           memoTextEl.value = memoState.items[idx] || '';
-          updateMemoMeta();
-          persistAllFields();
+          updateMemoMeta(); persistAllFields();
         });
-
         if (memoState.items.length > 1) {
           const del = document.createElement('span');
           del.className = 'memo-tab-del' + (armedDeleteIndex === idx ? ' armed' : '');
           del.textContent = '×';
           del.addEventListener('click', e => {
             e.stopPropagation();
-            if (armedDeleteIndex === idx) {
-              deleteMemoTabAt(idx);
-              return;
-            }
+            if (armedDeleteIndex === idx) { deleteMemoTabAt(idx); return; }
             clearArmedDelete();
             armedDeleteIndex = idx;
             renderMemoTabs();
             showToast(`1.5秒以内にもう1回×でタブ${idx + 1}を削除`);
-            armedDeleteTimer = setTimeout(() => {
-              armedDeleteIndex = null;
-              armedDeleteTimer = null;
-              renderMemoTabs();
-            }, DOUBLE_TAP_WINDOW_MS);
+            armedDeleteTimer = setTimeout(() => { armedDeleteIndex = null; armedDeleteTimer = null; renderMemoTabs(); }, DOUBLE_TAP_WINDOW_MS);
           });
           btn.appendChild(del);
         }
-
         memoTabsEl.appendChild(btn);
       });
-
       const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'memo-add-btn';
-      addBtn.textContent = '＋';
+      addBtn.type = 'button'; addBtn.className = 'memo-add-btn'; addBtn.textContent = '＋';
       addBtn.addEventListener('click', () => {
-        clearArmedDelete();
-        flushPendingTypingUndo();
+        clearArmedDelete(); flushPendingTypingUndo();
         memoState.items.push('');
         memoState.activeIndex = memoState.items.length - 1;
-        renderMemoTabs();
-        memoTextEl.value = '';
-        memoTextEl.focus();
-        updateMemoMeta();
-        persistAllFields();
+        renderMemoTabs(); memoTextEl.value = ''; memoTextEl.focus();
+        updateMemoMeta(); persistAllFields();
       });
       memoTabsEl.appendChild(addBtn);
     }
-
     function flushPendingTypingUndo() {
-      if (lastTypingSnapshotTimer) {
-        clearTimeout(lastTypingSnapshotTimer);
-        lastTypingSnapshotTimer = null;
-      }
+      if (lastTypingSnapshotTimer) { clearTimeout(lastTypingSnapshotTimer); lastTypingSnapshotTimer = null; }
       if (pendingTypingBase) {
         const current = memoState.items[pendingTypingBase.index] || '';
         if (current !== pendingTypingBase.content) {
-          pushMemoUndo({
-            type: 'edit',
-            index: pendingTypingBase.index,
-            before: pendingTypingBase.content,
-            after: current
-          });
+          pushMemoUndo({ type: 'edit', index: pendingTypingBase.index, before: pendingTypingBase.content, after: current });
         }
         pendingTypingBase = null;
       }
     }
-
     memoTextEl.addEventListener('input', () => {
       const idx = memoState.activeIndex;
-      if (!pendingTypingBase || pendingTypingBase.index !== idx) {
-        pendingTypingBase = { index: idx, content: memoState.items[idx] || '' };
-      }
+      if (!pendingTypingBase || pendingTypingBase.index !== idx) pendingTypingBase = { index: idx, content: memoState.items[idx] || '' };
       memoState.items[idx] = memoTextEl.value;
-      updateMemoMeta();
-      persistAllFields();
-
+      updateMemoMeta(); persistAllFields();
       if (lastTypingSnapshotTimer) clearTimeout(lastTypingSnapshotTimer);
       lastTypingSnapshotTimer = setTimeout(flushPendingTypingUndo, 900);
     });
     memoTextEl.addEventListener('blur', flushPendingTypingUndo);
-
     function undoMemo() {
-      clearArmedDelete();
-      flushPendingTypingUndo();
-      const entry = memoUndoStack.pop();
-      if (!entry) return;
+      clearArmedDelete(); flushPendingTypingUndo();
+      const entry = memoUndoStack.pop(); if (!entry) return;
       if (entry.type === 'deleteTab') {
         const insertIdx = Math.min(entry.index, memoState.items.length);
         memoState.items.splice(insertIdx, 0, entry.content);
@@ -1514,19 +1455,12 @@
         memoRedoStack.push({ type: entry.type, index: targetIdx, before: entry.before, after: currentAfter });
         showToast('直前の内容に戻しました');
       }
-      if (memoRedoStack.length > 30) memoRedoStack.shift();
-      renderMemoTabs();
-      memoTextEl.value = memoState.items[memoState.activeIndex] || '';
-      updateMemoMeta();
-      updateMemoHistoryButtons();
-      persistAllFields();
+      renderMemoTabs(); memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+      updateMemoMeta(); updateMemoHistoryButtons(); persistAllFields();
     }
-
     function redoMemo() {
-      clearArmedDelete();
-      flushPendingTypingUndo();
-      const entry = memoRedoStack.pop();
-      if (!entry) return;
+      clearArmedDelete(); flushPendingTypingUndo();
+      const entry = memoRedoStack.pop(); if (!entry) return;
       if (entry.type === 'deleteTab') {
         if (memoState.items.length > 1) {
           const delIdx = Math.min(entry.index, memoState.items.length - 1);
@@ -1543,138 +1477,81 @@
         memoUndoStack.push({ type: entry.type, index: targetIdx, before: currentBefore, after: entry.after });
         showToast('やり直しました');
       }
-      if (memoUndoStack.length > 30) memoUndoStack.shift();
-      renderMemoTabs();
-      memoTextEl.value = memoState.items[memoState.activeIndex] || '';
-      updateMemoMeta();
-      updateMemoHistoryButtons();
-      persistAllFields();
+      renderMemoTabs(); memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+      updateMemoMeta(); updateMemoHistoryButtons(); persistAllFields();
     }
-
     function copyCurrentMemo() {
       const text = memoState.items[memoState.activeIndex] || '';
       if (!text) return;
       navigator.clipboard.writeText(text).then(() => showToast('コピー完了しました！'));
     }
-
     function clearCurrentMemo() {
-      clearArmedDelete();
-      flushPendingTypingUndo();
-      const idx = memoState.activeIndex;
-      const prevContent = memoState.items[idx] || '';
-      if (!prevContent) return;
-      pushMemoUndo({ type: 'clearTab', index: idx, before: prevContent, after: '' });
-      memoState.items[idx] = '';
-      memoTextEl.value = '';
-      updateMemoMeta();
-      persistAllFields();
+      clearArmedDelete(); flushPendingTypingUndo();
+      const idx = memoState.activeIndex, prev = memoState.items[idx] || '';
+      if (!prev) return;
+      pushMemoUndo({ type: 'clearTab', index: idx, before: prev, after: '' });
+      memoState.items[idx] = ''; memoTextEl.value = '';
+      updateMemoMeta(); persistAllFields();
       showToast('クリアしました（戻せます）');
     }
-
     function formatNowLabel() {
-      const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
+      const d = new Date(), pad = n => String(n).padStart(2, '0');
       return `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
-
     function renderSnapshots() {
       const snaps = memoState.snapshots || [];
       memoSnapCountEl.textContent = `${snaps.length}件`;
       memoSnapListEl.innerHTML = '';
       if (!snaps.length) {
-        const empty = document.createElement('div');
-        empty.className = 'memo-meta';
-        empty.textContent = '保存されたスナップショットはありません';
-        memoSnapListEl.appendChild(empty);
+        memoSnapListEl.innerHTML = '<div class="memo-meta">保存されたスナップショットはありません</div>';
         return;
       }
       snaps.forEach((snap, idx) => {
-        const row = document.createElement('div');
-        row.className = 'memo-snap-item';
-        const info = document.createElement('span');
+        const row = document.createElement('div'); row.className = 'memo-snap-item';
         const totalChars = (snap.items || []).reduce((s, t) => s + String(t || '').length, 0);
+        const info = document.createElement('span');
         info.textContent = `${snap.savedAt}（${(snap.items || []).length}タブ / ${totalChars}文字）`;
-        const actions = document.createElement('div');
-        actions.className = 'memo-snap-actions';
-        const restoreBtn = document.createElement('button');
-        restoreBtn.type = 'button';
-        restoreBtn.className = 'memo-snap-btn restore';
-        restoreBtn.textContent = '復元';
-        restoreBtn.addEventListener('click', () => {
-          clearArmedDelete();
-          flushPendingTypingUndo();
-          const prevContent = memoState.items[memoState.activeIndex] || '';
+        const actions = document.createElement('div'); actions.className = 'memo-snap-actions';
+        const rBtn = document.createElement('button'); rBtn.type = 'button'; rBtn.className = 'memo-snap-btn restore'; rBtn.textContent = '復元';
+        rBtn.addEventListener('click', () => {
+          clearArmedDelete(); flushPendingTypingUndo();
           const nextItems = snap.items.map(t => String(t || ''));
-          const nextActive = Math.min(snap.activeIndex || 0, nextItems.length - 1);
-          pushMemoUndo({ type: 'edit', index: nextActive, before: prevContent, after: nextItems[nextActive] || '' });
           memoState.items = nextItems;
-          memoState.activeIndex = nextActive;
-          renderMemoTabs();
-          memoTextEl.value = memoState.items[memoState.activeIndex] || '';
-          updateMemoMeta();
-          persistAllFields();
-          showToast('スナップショットを復元しました');
+          memoState.activeIndex = Math.min(snap.activeIndex || 0, nextItems.length - 1);
+          renderMemoTabs(); memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+          updateMemoMeta(); persistAllFields(); showToast('スナップショットを復元しました');
         });
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'memo-snap-btn';
-        delBtn.textContent = '削除';
-        delBtn.addEventListener('click', () => {
-          memoState.snapshots.splice(idx, 1);
-          renderSnapshots();
-          persistAllFields();
-        });
-        actions.append(restoreBtn, delBtn);
-        row.append(info, actions);
-        memoSnapListEl.appendChild(row);
+        const dBtn = document.createElement('button'); dBtn.type = 'button'; dBtn.className = 'memo-snap-btn'; dBtn.textContent = '削除';
+        dBtn.addEventListener('click', () => { memoState.snapshots.splice(idx, 1); renderSnapshots(); persistAllFields(); });
+        actions.append(rBtn, dBtn); row.append(info, actions); memoSnapListEl.appendChild(row);
       });
     }
-
     function saveMemoSnapshot() {
       flushPendingTypingUndo();
       memoState.snapshots = memoState.snapshots || [];
-      memoState.snapshots.unshift({
-        savedAt: formatNowLabel(),
-        activeIndex: memoState.activeIndex,
-        items: memoState.items.map(t => String(t || ''))
-      });
+      memoState.snapshots.unshift({ savedAt: formatNowLabel(), activeIndex: memoState.activeIndex, items: memoState.items.map(t => String(t || '')) });
       if (memoState.snapshots.length > 10) memoState.snapshots.length = 10;
-      renderSnapshots();
-      persistAllFields();
-      showToast('スナップショットを保存しました');
+      renderSnapshots(); persistAllFields(); showToast('スナップショットを保存しました');
     }
-
     function exportMemoJson() {
       const payload = JSON.stringify({ activeIndex: memoState.activeIndex, items: memoState.items }, null, 2);
       memoBackupAreaEl.value = payload;
       navigator.clipboard.writeText(payload).then(() => showToast('JSONをコピーしました'));
     }
-
     function importMemoJson() {
-      const raw = memoBackupAreaEl.value.trim();
-      if (!raw) return;
+      const raw = memoBackupAreaEl.value.trim(); if (!raw) return;
       try {
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.items) || parsed.items.length === 0) return;
-        clearArmedDelete();
-        flushPendingTypingUndo();
-        const prevContent = memoState.items[memoState.activeIndex] || '';
-        const nextItems = parsed.items.map(t => String(t || ''));
-        const nextActive = Math.min(Math.max(0, Number(parsed.activeIndex) || 0), nextItems.length - 1);
-        pushMemoUndo({ type: 'edit', index: nextActive, before: prevContent, after: nextItems[nextActive] || '' });
-        memoState.items = nextItems;
-        memoState.activeIndex = nextActive;
-        renderMemoTabs();
-        memoTextEl.value = memoState.items[memoState.activeIndex] || '';
-        updateMemoMeta();
-        persistAllFields();
-        showToast('JSONから復元しました');
-      } catch (e) {
-        showToast('JSONの形式が正しくありません');
-      }
+        if (!Array.isArray(parsed.items) || !parsed.items.length) return;
+        clearArmedDelete(); flushPendingTypingUndo();
+        memoState.items = parsed.items.map(t => String(t || ''));
+        memoState.activeIndex = Math.min(Math.max(0, Number(parsed.activeIndex) || 0), memoState.items.length - 1);
+        renderMemoTabs(); memoTextEl.value = memoState.items[memoState.activeIndex] || '';
+        updateMemoMeta(); persistAllFields(); showToast('JSONから復元しました');
+      } catch (e) { showToast('JSONの形式が正しくありません'); }
     }
 
-    // 2-A. ジャグラー合算計算 + サブタブ切替
+    /* 2. ジャグラーサブ切替 + 合算計算 */
     function applyJugglerSubMode(mode) {
       jugglerSubMode = mode === 'grape' ? 'grape' : 'sum';
       document.getElementById('jgSwitchSum').classList.toggle('active', jugglerSubMode === 'sum');
@@ -1686,103 +1563,53 @@
     document.getElementById('jgSwitchSum').addEventListener('click', () => applyJugglerSubMode('sum'));
     document.getElementById('jgSwitchGrape').addEventListener('click', () => applyJugglerSubMode('grape'));
 
-    const src = document.getElementById('src');
-    const out = document.getElementById('out');
-
+    const src = document.getElementById('src'), out = document.getElementById('out');
     function ceilDiv(a, b) { return b ? Math.ceil(a / b) : 0; }
     function parseLine(line) {
-      line = line.trim();
-      if (!line) return null;
+      line = line.trim(); if (!line) return null;
       let m = line.match(/^(\d+)\.(\d+)\s*1\/(\d+)$/);
       if (m) return { g: (+m[3]) * ((+m[1]) + (+m[2])), b: +m[1], r: +m[2] };
       m = line.match(/^(\d+)\.(\d+)\.(\d+)$/);
-      if (m) {
-        const a = +m[1], b = +m[2], c = +m[3];
-        return a >= 100 ? { g: a, b, r: c } : { g: c, b: a, r: b };
-      }
+      if (m) { const a = +m[1], b = +m[2], c = +m[3]; return a >= 100 ? { g: a, b, r: c } : { g: c, b: a, r: b }; }
       return 'error';
     }
-
     function calcJuggler() {
-      const lines = src.value.split(/\r?\n/);
-      const rows = [];
+      const lines = src.value.split(/\r?\n/), rows = [], errs = [];
       let tg = 0, tb = 0, tr = 0;
-      const errs = [];
       lines.forEach((line, i) => {
-        const p = parseLine(line);
-        if (p === null) return;
+        const p = parseLine(line); if (p === null) return;
         if (p === 'error') { errs.push((i + 1) + '行目'); return; }
         rows.push(p.g.toLocaleString() + '.' + p.b + '.' + p.r + ' B1/' + ceilDiv(p.g, p.b) + ' R1/' + ceilDiv(p.g, p.r));
         tg += p.g; tb += p.b; tr += p.r;
       });
-      let txt = '';
-      if (errs.length) txt += '【入力エラー】 ' + errs.join('、') + ' の形式を確認してください。\n\n';
+      let txt = errs.length ? '【入力エラー】 ' + errs.join('、') + ' の形式を確認してください。\n\n' : '';
       if (rows.length) {
         const hit = tb + tr;
-        txt += rows.join('\n') + '\n\n' + rows.length + '台トータル\n'
-          + '総回転数：' + tg.toLocaleString() + 'G\nBIG：' + tb + '\nREG：' + tr + '\n総当たり：' + hit
-          + '\nトータル合算：1/' + ceilDiv(tg, hit) + '\nBIG確率：1/' + ceilDiv(tg, tb) + '\nREG確率：1/' + ceilDiv(tg, tr);
+        txt += rows.join('\n') + '\n\n' + rows.length + '台トータル\n総回転数：' + tg.toLocaleString() + 'G\nBIG：' + tb + '\nREG：' + tr + '\n総当たり：' + hit + '\nトータル合算：1/' + ceilDiv(tg, hit) + '\nBIG確率：1/' + ceilDiv(tg, tb) + '\nREG確率：1/' + ceilDiv(tg, tr);
       }
       out.textContent = txt;
     }
-
     src.addEventListener('input', () => { calcJuggler(); persistAllFields(); });
-    async function copyJugglerResult() {
-      if (!out.textContent.trim()) return;
-      await navigator.clipboard.writeText(out.textContent);
-      showToast('コピーしました');
-    }
+    async function copyJugglerResult() { if (!out.textContent.trim()) return; await navigator.clipboard.writeText(out.textContent); showToast('コピーしました'); }
     function clearJuggler() { src.value = ''; calcJuggler(); persistAllFields(); }
 
-    // 2-B. ブドウ逆算ツール
+    /* 2-B. ブドウ逆算ツール */
     (function () {
       const MACHINES = [
-        { id: "my6", name: "マイⅥ", full: "マイジャグラーⅥ", bigPay: 240, cherryPay: 2,
-          big: [273.1,270.8,266.4,254.0,240.1,229.1], reg: [409.6,385.5,336.1,290.0,268.6,229.1],
-          grape: [5.91,5.87,5.83,5.80,5.76,5.67], cherry: { free: 51.930, cherry: 34.620, perfect: 34.620 },
-          bell: { free: 4608, cherry: null, perfect: 1024 }, piero: { free: 10186.11, cherry: null, perfect: 1024 } },
-        { id: "neo", name: "ネオアイム", full: "ネオアイムジャグラーEX", bigPay: 252, cherryPay: 2,
-          big: [273.1,269.7,269.7,259.0,259.0,255.0], reg: [439.8,399.6,331.0,315.1,255.0,255.0],
-          grape: [6.024,6.024,6.024,6.024,6.024,5.800], cherry: { free: 49.952, cherry: 33.301, perfect: 33.301 },
-          bell: { free: 4915.20, cherry: null, perfect: 1092.27 }, piero: { free: 10865.18, cherry: null, perfect: 1092.27 } },
-        { id: "my5", name: "マイⅤ", full: "マイジャグラーⅤ", bigPay: 240, cherryPay: 2,
-          big: [273.1,270.8,266.4,254.0,240.1,229.1], reg: [409.6,385.5,336.1,290.0,268.6,229.1],
-          grape: [5.91,5.87,5.83,5.80,5.76,5.67], cherry: { free: 51.930, cherry: 34.620, perfect: 34.620 },
-          bell: { free: 4608, cherry: null, perfect: 1024 }, piero: { free: 10186.11, cherry: null, perfect: 1024 } },
-        { id: "funky", name: "ファンキー2", full: "ファンキージャグラー2", bigPay: 240, cherryPay: 2,
-          big: [266.4,259.0,256.0,249.2,240.1,219.9], reg: [439.8,407.1,366.1,322.8,299.3,262.1],
-          grape: [5.9400,5.9298,5.8798,5.8301,5.8000,5.7700], cherry: { free: 50.594, cherry: 33.729, perfect: 33.729 },
-          bell: { free: 4915.20, cherry: null, perfect: 1092.27 }, piero: { free: 10865.18, cherry: null, perfect: 1092.27 } },
-        { id: "gogo", name: "ゴーゴー3", full: "ゴーゴージャグラー3", bigPay: 240, cherryPay: 2,
-          big: [259.0,258.0,257.0,254.0,247.3,234.9], reg: [354.2,332.7,306.2,268.6,247.3,234.9],
-          grape: [6.2499,6.2002,6.1502,6.0698,5.9998,5.9201], cherry: { free: 50.309, cherry: 33.539, perfect: 33.539 },
-          bell: { free: 4915.20, cherry: null, perfect: 1092.27 }, piero: { free: 10865.18, cherry: null, perfect: 1092.27 } },
-        { id: "happy", name: "ハッピー", full: "ハッピージャグラーV3", bigPay: 240, cherryPay: 4,
-          big: [273.1,270.8,263.2,254.0,239.2,226.0], reg: [397.2,362.1,332.7,300.6,273.1,256.0],
-          grape: [6.04,6.01,5.98,5.86,5.84,5.82], cherry: { free: 85.260, cherry: 56.840, perfect: 56.840 },
-          bell: { free: 1474.56, cherry: null, perfect: 655.36 }, piero: { free: 3802.813, cherry: null, perfect: 655.36 } },
-        { id: "girls", name: "ガールズ", full: "ジャグラーガールズSS", bigPay: 240, cherryPay: 2,
-          big: [273.1,270.8,260.1,250.1,243.6,226.0], reg: [381.0,350.5,316.6,281.3,270.8,252.1],
-          grape: [6.010,6.010,6.010,6.010,5.920,5.890], cherry: { free: 50.003, cherry: 33.335, perfect: 33.335 },
-          bell: { free: 4915.20, cherry: null, perfect: 1092.27 }, piero: { free: 10865.18, cherry: null, perfect: 1092.27 } },
-        { id: "mr", name: "ミスター", full: "ミスタージャグラー", bigPay: 240, cherryPay: 4,
-          big: [268.6,267.5,260.1,249.2,240.9,237.4], reg: [374.5,354.2,331.0,291.3,257.0,237.4],
-          grape: [6.242,6.184,6.137,6.098,6.060,6.017], cherry: { free: 55.855, cherry: 37.236, perfect: 37.236 },
-          bell: { free: 5898.24, cherry: null, perfect: 655.36 }, piero: { free: 1629.777, cherry: 2173.04, perfect: 655.36 } },
-        { id: "ultra", name: "ウルミラ", full: "ウルトラミラクルジャグラー", bigPay: 240, cherryPay: 2,
-          big: [267.5,261.1,256.0,242.7,233.2,216.3], reg: [425.6,402.1,350.5,322.8,297.9,277.7],
-          grape: [5.93,5.93,5.93,5.93,5.87,5.81], cherry: { free: 52.541, cherry: 35.027, perfect: 35.027 },
-          bell: { free: 4608, cherry: null, perfect: 1024 }, piero: { free: 10186.105, cherry: null, perfect: 1024 } },
-        { id: "im", name: "アイムEX", full: "アイムジャグラーEX", bigPay: 252, cherryPay: 2,
-          big: [273.1,269.7,269.7,259.0,259.0,255.0], reg: [439.8,399.6,331.0,315.1,255.0,255.0],
-          grape: [6.024,6.024,6.024,6.024,6.024,5.800], cherry: { free: 49.952, cherry: 33.301, perfect: 33.301 },
-          bell: { free: 4915.20, cherry: null, perfect: 1092.27 }, piero: { free: 10865.18, cherry: null, perfect: 1092.27 } }
+        { id:"my6", name:"マイⅥ", full:"マイジャグラーⅥ", bigPay:240, cherryPay:2, big:[273.1,270.8,266.4,254.0,240.1,229.1], reg:[409.6,385.5,336.1,290.0,268.6,229.1], grape:[5.91,5.87,5.83,5.80,5.76,5.67], cherry:{free:51.930,cherry:34.620,perfect:34.620}, bell:{free:4608,cherry:null,perfect:1024}, piero:{free:10186.11,cherry:null,perfect:1024} },
+        { id:"neo", name:"ネオアイム", full:"ネオアイムジャグラーEX", bigPay:252, cherryPay:2, big:[273.1,269.7,269.7,259.0,259.0,255.0], reg:[439.8,399.6,331.0,315.1,255.0,255.0], grape:[6.024,6.024,6.024,6.024,6.024,5.800], cherry:{free:49.952,cherry:33.301,perfect:33.301}, bell:{free:4915.20,cherry:null,perfect:1092.27}, piero:{free:10865.18,cherry:null,perfect:1092.27} },
+        { id:"my5", name:"マイⅤ", full:"マイジャグラーⅤ", bigPay:240, cherryPay:2, big:[273.1,270.8,266.4,254.0,240.1,229.1], reg:[409.6,385.5,336.1,290.0,268.6,229.1], grape:[5.91,5.87,5.83,5.80,5.76,5.67], cherry:{free:51.930,cherry:34.620,perfect:34.620}, bell:{free:4608,cherry:null,perfect:1024}, piero:{free:10186.11,cherry:null,perfect:1024} },
+        { id:"funky", name:"ファンキー2", full:"ファンキージャグラー2", bigPay:240, cherryPay:2, big:[266.4,259.0,256.0,249.2,240.1,219.9], reg:[439.8,407.1,366.1,322.8,299.3,262.1], grape:[5.9400,5.9298,5.8798,5.8301,5.8000,5.7700], cherry:{free:50.594,cherry:33.729,perfect:33.729}, bell:{free:4915.20,cherry:null,perfect:1092.27}, piero:{free:10865.18,cherry:null,perfect:1092.27} },
+        { id:"gogo", name:"ゴーゴー3", full:"ゴーゴージャグラー3", bigPay:240, cherryPay:2, big:[259.0,258.0,257.0,254.0,247.3,234.9], reg:[354.2,332.7,306.2,268.6,247.3,234.9], grape:[6.2499,6.2002,6.1502,6.0698,5.9998,5.9201], cherry:{free:50.309,cherry:33.539,perfect:33.539}, bell:{free:4915.20,cherry:null,perfect:1092.27}, piero:{free:10865.18,cherry:null,perfect:1092.27} },
+        { id:"happy", name:"ハッピー", full:"ハッピージャグラーV3", bigPay:240, cherryPay:4, big:[273.1,270.8,263.2,254.0,239.2,226.0], reg:[397.2,362.1,332.7,300.6,273.1,256.0], grape:[6.04,6.01,5.98,5.86,5.84,5.82], cherry:{free:85.260,cherry:56.840,perfect:56.840}, bell:{free:1474.56,cherry:null,perfect:655.36}, piero:{free:3802.813,cherry:null,perfect:655.36} },
+        { id:"girls", name:"ガールズ", full:"ジャグラーガールズSS", bigPay:240, cherryPay:2, big:[273.1,270.8,260.1,250.1,243.6,226.0], reg:[381.0,350.5,316.6,281.3,270.8,252.1], grape:[6.010,6.010,6.010,6.010,5.920,5.890], cherry:{free:50.003,cherry:33.335,perfect:33.335}, bell:{free:4915.20,cherry:null,perfect:1092.27}, piero:{free:10865.18,cherry:null,perfect:1092.27} },
+        { id:"mr", name:"ミスター", full:"ミスタージャグラー", bigPay:240, cherryPay:4, big:[268.6,267.5,260.1,249.2,240.9,237.4], reg:[374.5,354.2,331.0,291.3,257.0,237.4], grape:[6.242,6.184,6.137,6.098,6.060,6.017], cherry:{free:55.855,cherry:37.236,perfect:37.236}, bell:{free:5898.24,cherry:null,perfect:655.36}, piero:{free:1629.777,cherry:2173.04,perfect:655.36} },
+        { id:"ultra", name:"ウルミラ", full:"ウルトラミラクルジャグラー", bigPay:240, cherryPay:2, big:[267.5,261.1,256.0,242.7,233.2,216.3], reg:[425.6,402.1,350.5,322.8,297.9,277.7], grape:[5.93,5.93,5.93,5.93,5.87,5.81], cherry:{free:52.541,cherry:35.027,perfect:35.027}, bell:{free:4608,cherry:null,perfect:1024}, piero:{free:10186.105,cherry:null,perfect:1024} },
+        { id:"im", name:"アイムEX", full:"アイムジャグラーEX", bigPay:252, cherryPay:2, big:[273.1,269.7,269.7,259.0,259.0,255.0], reg:[439.8,399.6,331.0,315.1,255.0,255.0], grape:[6.024,6.024,6.024,6.024,6.024,5.800], cherry:{free:49.952,cherry:33.301,perfect:33.301}, bell:{free:4915.20,cherry:null,perfect:1092.27}, piero:{free:10865.18,cherry:null,perfect:1092.27} }
       ];
       const REG_PAY = 96, REPLAY_DEN = 7.298;
-      const MODE_LABEL = { cherry: "チェリー狙い", free: "適当打ち", perfect: "完全技術介入" };
       const gState = { machine: 1, mode: "cherry", nuki: 0, sign: 1 };
-      let histEntries = [], lastResult = null, statusTimer = null;
-
+      let histEntries = [], lastResult = null;
       const $ = id => document.getElementById(id);
       const num = id => { const v = $(id).value.replace(/[^0-9]/g, ""); return v === "" ? null : parseInt(v, 10); };
       const fmt = (n, d) => n.toLocaleString("ja-JP", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -1790,376 +1617,278 @@
       const mWrap = $("gpMachines");
       MACHINES.forEach((m, i) => {
         const b = document.createElement("button"); b.type = "button";
-        const grape6 = "1/" + m.grape[5].toFixed(2);
-        b.innerHTML = `<span>${m.name}</span><small>${grape6}</small>`;
+        b.innerHTML = `<span>${m.name}</span><small>1/${m.grape[5].toFixed(2)}</small>`;
         b.addEventListener("click", () => { gState.machine = i; renderGrape(); });
         mWrap.appendChild(b);
       });
-
       function segWire(id, attr, fn) {
         const seg = $(id);
-        seg.querySelectorAll("button").forEach(b => {
-          b.addEventListener("click", () => {
-            seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
-            b.classList.add("on"); fn(b.getAttribute(attr)); renderGrape();
-          });
-        });
+        seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+          b.classList.add("on"); fn(b.getAttribute(attr)); renderGrape();
+        }));
       }
-      segWire("gpModeSeg", "data-mode", v => { gState.mode = v; });
-      segWire("gpNukiSeg", "data-nuki", v => { gState.nuki = parseFloat(v); });
-
+      segWire("gpModeSeg", "data-mode", v => gState.mode = v);
+      segWire("gpNukiSeg", "data-nuki", v => gState.nuki = parseFloat(v));
       $("gpSignBtn").addEventListener("click", function () {
-        gState.sign *= -1;
-        this.textContent = gState.sign > 0 ? "＋" : "−";
-        this.classList.toggle("minus", gState.sign < 0);
-        renderGrape();
+        gState.sign *= -1; this.textContent = gState.sign > 0 ? "＋" : "−"; this.classList.toggle("minus", gState.sign < 0); renderGrape();
       });
-      document.querySelectorAll("[data-gp-step]").forEach(b => {
-        b.addEventListener("click", () => {
-          const [id, d] = b.getAttribute("data-gp-step").split(",");
-          $(id).value = Math.max(0, (num(id) || 0) + parseInt(d, 10));
-          renderGrape();
-        });
-      });
-      document.querySelectorAll("[data-gp-addg]").forEach(b => {
-        b.addEventListener("click", () => {
-          $("gpInG").value = Math.max(0, (num("gpInG") || 0) + parseInt(b.getAttribute("data-gp-addg"), 10));
-          renderGrape();
-        });
-      });
-      document.querySelectorAll("[data-gp-addd]").forEach(b => {
-        b.addEventListener("click", () => {
-          const cur = (num("gpInD") || 0) * gState.sign + parseInt(b.getAttribute("data-gp-addd"), 10);
-          gState.sign = cur < 0 ? -1 : 1;
-          $("gpSignBtn").textContent = gState.sign > 0 ? "＋" : "−";
-          $("gpSignBtn").classList.toggle("minus", gState.sign < 0);
-          $("gpInD").value = Math.abs(cur);
-          renderGrape();
-        });
-      });
-      ["gpInG", "gpInB", "gpInR", "gpInD"].forEach(id => {
-        $(id).addEventListener("input", function () { this.value = this.value.replace(/[^0-9]/g, ""); renderGrape(); });
-      });
+      document.querySelectorAll("[data-gp-step]").forEach(b => b.addEventListener("click", () => {
+        const [id, d] = b.getAttribute("data-gp-step").split(",");
+        $(id).value = Math.max(0, (num(id) || 0) + parseInt(d, 10)); renderGrape();
+      }));
+      document.querySelectorAll("[data-gp-addg]").forEach(b => b.addEventListener("click", () => {
+        $("gpInG").value = Math.max(0, (num("gpInG") || 0) + parseInt(b.getAttribute("data-gp-addg"), 10)); renderGrape();
+      }));
+      document.querySelectorAll("[data-gp-addd]").forEach(b => b.addEventListener("click", () => {
+        const cur = (num("gpInD") || 0) * gState.sign + parseInt(b.getAttribute("data-gp-addd"), 10);
+        gState.sign = cur < 0 ? -1 : 1; $("gpSignBtn").textContent = gState.sign > 0 ? "＋" : "−"; $("gpSignBtn").classList.toggle("minus", gState.sign < 0);
+        $("gpInD").value = Math.abs(cur); renderGrape();
+      }));
+      ["gpInG", "gpInB", "gpInR", "gpInD"].forEach(id => $(id).addEventListener("input", function () { this.value = this.value.replace(/[^0-9]/g, ""); renderGrape(); }));
       $("gpClearBtn").addEventListener("click", () => {
-        ["gpInG", "gpInB", "gpInR", "gpInD"].forEach(id => { $(id).value = ""; });
-        gState.sign = 1; $("gpSignBtn").textContent = "＋"; $("gpSignBtn").classList.remove("minus");
-        renderGrape();
+        ["gpInG", "gpInB", "gpInR", "gpInD"].forEach(id => $(id).value = "");
+        gState.sign = 1; $("gpSignBtn").textContent = "＋"; $("gpSignBtn").classList.remove("minus"); renderGrape();
       });
-
-      function logLik(count, expected) { return expected <= 0 ? -1e18 : count * Math.log(expected) - expected; }
-      function nearestGrapeIdx(m, grapeDen) {
-        const dists = m.grape.map(g => Math.abs(g - grapeDen));
-        const min = Math.min.apply(null, dists);
-        const idxs = [];
-        dists.forEach((d, i) => { if (Math.abs(d - min) < 1e-9) idxs.push(i); });
-        return idxs;
-      }
-      function settingLabel(idxs) {
-        const contiguous = idxs.length > 1 && idxs.every((v, i) => i === 0 || v === idxs[i - 1] + 1);
-        return contiguous ? "設定" + (idxs[0] + 1) + "〜" + (idxs[idxs.length - 1] + 1) : idxs.map(i => "設定" + (i + 1)).join("・");
-      }
-      function nearestGrapeText(m, idxs) {
-        const sameVal = idxs.every(i => m.grape[i] === m.grape[idxs[0]]);
-        if (idxs.length === 1) return "ブドウ単体では設定" + (idxs[0] + 1) + "（1/" + m.grape[idxs[0]].toFixed(2) + "）に最接近";
-        if (sameVal) return "ブドウ単体では" + settingLabel(idxs) + "（1/" + m.grape[idxs[0]].toFixed(2) + "）に最接近（ブドウ確率は同値）";
-        return "ブドウ単体では" + settingLabel(idxs) + "に同程度に最接近";
-      }
-
-      function setStatus(msg) {
-        $("gpActStatus").textContent = msg;
-        if (statusTimer) clearTimeout(statusTimer);
-        statusTimer = setTimeout(() => { $("gpActStatus").textContent = ""; }, 3000);
-      }
+      const logLik = (c, e) => e <= 0 ? -1e18 : c * Math.log(e) - e;
       function resultText(r) {
         const m = MACHINES[r.machine];
-        const den = cnt => cnt > 0 ? "1/" + (r.G / cnt).toFixed(1) : "-";
-        return [
-          "【" + m.full + "】ブドウ逆算",
-          fmt(r.G, 0) + "G BIG " + r.B + "回（" + den(r.B) + "）REG " + r.R + "回（" + den(r.R) + "）合算 " + den(r.B + r.R),
-          "差枚 " + (r.diff >= 0 ? "+" : "-") + fmt(Math.abs(r.diff), 0) + "枚",
-          "ブドウ 1/" + r.grapeDen.toFixed(3) + "（約" + fmt(Math.round(r.grapeCnt), 0) + "回）",
-          "一番ありそう 設定" + (r.top + 1) + "（" + r.post[r.top].toFixed(1) + "%）／期待設定 " + r.exp.toFixed(2),
-          "高設定4〜6 " + r.hi.toFixed(1) + "%／設定5・6 " + r.hi56.toFixed(1) + "%",
-          "設定期待度 " + r.post.map((p, i) => (i + 1) + ":" + p.toFixed(1) + "%").join(" "),
-          "打ち方 " + MODE_LABEL[r.mode] + "／ブドウ抜き " + Math.round(r.nuki * 100) + "%"
-        ].join("\n");
+        return `【${m.full}】ブドウ逆算\n${fmt(r.G,0)}G BIG ${r.B} REG ${r.R} 差枚 ${r.diff>=0?"+":"-"}${fmt(Math.abs(r.diff),0)}\nブドウ 1/${r.grapeDen.toFixed(3)}（約${fmt(Math.round(r.grapeCnt),0)}回）\n最有力 設定${r.top+1}（${r.post[r.top].toFixed(1)}%）／高設定4〜6 ${r.hi.toFixed(1)}%`;
       }
-
       function renderHistory() {
         const body = $("gpHistBody");
-        if (!histEntries.length) {
-          body.innerHTML = '<p class="grape-hist-empty">まだ履歴はありません。結果が出たら「履歴に追加」で残せます。</p>';
-          return;
-        }
-        body.innerHTML = '<div class="grape-hist-list">' + histEntries.map((r, i) => {
-          const m = MACHINES[r.machine];
-          return '<div class="grape-hist-item"><button type="button" class="grape-hist-main" data-gp-restore="' + i + '">'
-            + '<span class="t">' + r.time + '</span> <span class="m">' + m.name + ' <span class="gp">ブドウ 1/' + r.grapeDen.toFixed(3) + '</span></span><br>'
-            + '<span class="d">' + fmt(r.G, 0) + 'G BIG ' + r.B + ' REG ' + r.R + ' 差枚 ' + (r.diff >= 0 ? "+" : "-") + fmt(Math.abs(r.diff), 0)
-            + ' ／ 設定' + (r.top + 1) + 'が最有力 ' + r.post[r.top].toFixed(1) + '%</span></button>'
-            + '<button type="button" class="grape-hist-btn" data-gp-copy="' + i + '">コピー</button>'
-            + '<button type="button" class="grape-hist-btn" data-gp-del="' + i + '">削除</button></div>';
-        }).join("") + '</div><button type="button" class="grape-hist-clear" id="gpHistClearBtn">履歴をすべて消す</button>';
-        body.querySelectorAll("[data-gp-restore]").forEach(b => b.addEventListener("click", () => {
-          const r = histEntries[+b.getAttribute("data-gp-restore")];
-          if (!r) return;
+        if (!histEntries.length) { body.innerHTML = '<p class="grape-hist-empty">まだ履歴はありません。</p>'; return; }
+        body.innerHTML = '<div class="grape-hist-list">' + histEntries.map((r, i) =>
+          `<div class="grape-hist-item"><button type="button" class="grape-hist-main" data-gp-res="${i}"><span class="t">${r.time}</span> <span class="m">${MACHINES[r.machine].name} <span class="gp">1/${r.grapeDen.toFixed(3)}</span></span><br><span class="d">${fmt(r.G,0)}G B${r.B} R${r.R} 差枚${r.diff>=0?"+":"-"}${fmt(Math.abs(r.diff),0)}</span></button><button type="button" class="grape-hist-btn" data-gp-del="${i}">削除</button></div>`
+        ).join("") + '</div><button type="button" class="grape-hist-clear" id="gpHistClearBtn">履歴をすべて消す</button>';
+        body.querySelectorAll("[data-gp-res]").forEach(b => b.addEventListener("click", () => {
+          const r = histEntries[+b.getAttribute("data-gp-res")]; if (!r) return;
           gState.machine = r.machine; gState.mode = r.mode; gState.nuki = r.nuki; gState.sign = r.diff < 0 ? -1 : 1;
           $("gpInG").value = r.G; $("gpInB").value = r.B; $("gpInR").value = r.R; $("gpInD").value = Math.abs(r.diff);
-          $("gpSignBtn").textContent = gState.sign > 0 ? "＋" : "−"; $("gpSignBtn").classList.toggle("minus", gState.sign < 0);
-          renderGrape(); setStatus("履歴の入力を復元しました");
+          renderGrape();
         }));
-        body.querySelectorAll("[data-gp-copy]").forEach(b => b.addEventListener("click", () => {
-          navigator.clipboard.writeText(resultText(histEntries[+b.getAttribute("data-gp-copy")])).then(() => setStatus("結果をコピーしました"));
-        }));
-        body.querySelectorAll("[data-gp-del]").forEach(b => b.addEventListener("click", () => {
-          histEntries.splice(+b.getAttribute("data-gp-del"), 1); renderHistory();
-        }));
+        body.querySelectorAll("[data-gp-del]").forEach(b => b.addEventListener("click", () => { histEntries.splice(+b.getAttribute("data-gp-del"), 1); renderHistory(); }));
         $("gpHistClearBtn").addEventListener("click", () => { histEntries = []; renderHistory(); });
       }
-
-      $("gpCopyBtn").addEventListener("click", () => {
-        if (!lastResult) return;
-        navigator.clipboard.writeText(resultText(lastResult)).then(() => setStatus("結果をコピーしました"));
-      });
+      $("gpCopyBtn").addEventListener("click", () => { if (lastResult) navigator.clipboard.writeText(resultText(lastResult)).then(() => showToast("結果をコピーしました")); });
       $("gpSaveHistBtn").addEventListener("click", () => {
         if (!lastResult) return;
-        const key = [lastResult.machine, lastResult.mode, lastResult.nuki, lastResult.G, lastResult.B, lastResult.R, lastResult.diff].join("|");
-        if (histEntries.length && [histEntries[0].machine, histEntries[0].mode, histEntries[0].nuki, histEntries[0].G, histEntries[0].B, histEntries[0].R, histEntries[0].diff].join("|") === key) {
-          setStatus("最新の履歴と同じ入力です"); return;
-        }
-        const now = new Date();
-        const pad = n => (n < 10 ? "0" : "") + n;
-        histEntries.unshift(Object.assign({}, lastResult, { time: pad(now.getHours()) + ":" + pad(now.getMinutes()) }));
+        const d = new Date(), pad = n => String(n).padStart(2, "0");
+        histEntries.unshift(Object.assign({}, lastResult, { time: `${pad(d.getHours())}:${pad(d.getMinutes())}` }));
         if (histEntries.length > 30) histEntries.length = 30;
-        renderHistory(); setStatus("履歴に追加しました");
+        renderHistory(); showToast("履歴に追加しました");
       });
-
       function renderGrape() {
         const m = MACHINES[gState.machine];
         mWrap.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === gState.machine));
         $("gpResMachine").textContent = m.full;
-        $("gpTheoryTitle").textContent = m.full + " 設定別 理論値";
-
+        $("gpTheoryTitle").textContent = `${m.full} 設定別 理論値`;
         const G = num("gpInG"), B = num("gpInB"), R = num("gpInR"), D = num("gpInD");
         const ready = G !== null && G > 0 && B !== null && R !== null && D !== null;
-        let grapeDen = null, grapeCnt = null, sd = null, post = null;
-
+        let grapeDen = null, grapeCnt = null, post = null;
         if (ready) {
-          const diff = D * gState.sign;
           const pay = (den, p) => den ? G / den * p : 0;
           const otherPay = pay(REPLAY_DEN, 3) + pay(m.cherry[gState.mode], m.cherryPay) + pay(m.bell[gState.mode], 14) + pay(m.piero[gState.mode], 10);
-          grapeCnt = ((diff + G * 3) - (B * m.bigPay + R * REG_PAY) - otherPay - 7 * (B + R) * gState.nuki) / 8;
+          grapeCnt = ((D * gState.sign + G * 3) - (B * m.bigPay + R * REG_PAY) - otherPay - 7 * (B + R) * gState.nuki) / 8;
           if (grapeCnt > 0) grapeDen = G / grapeCnt;
-          const varCnt = (den, payPer) => !den ? 0 : G * (1 / den) * (1 - 1 / den) * payPer * payPer / 64;
-          const pG = grapeCnt > 0 ? Math.min(grapeCnt / G, 0.5) : 1 / 6;
-          sd = Math.sqrt(G * pG * (1 - pG) + varCnt(REPLAY_DEN, 3) + varCnt(m.cherry[gState.mode], m.cherryPay) + varCnt(m.bell[gState.mode], 14) + varCnt(m.piero[gState.mode], 10));
           const logs = [];
           for (let s = 0; s < 6; s++) logs.push(logLik(B, G / m.big[s]) + logLik(R, G / m.reg[s]) + (grapeCnt > 0 ? logLik(Math.round(grapeCnt), G / m.grape[s]) : 0));
-          const mx = Math.max.apply(null, logs);
-          const ex = logs.map(x => Math.exp(x - mx));
-          const sum = ex.reduce((a, b) => a + b, 0);
+          const mx = Math.max.apply(null, logs), ex = logs.map(x => Math.exp(x - mx)), sum = ex.reduce((a, b) => a + b, 0);
           post = ex.map(x => x / sum * 100);
         }
-
-        const body = $("gpResultBody"), warn = $("gpWarn");
-        warn.style.display = "none"; lastResult = null;
+        const body = $("gpResultBody"), warn = $("gpWarn"); warn.style.display = "none"; lastResult = null;
         if (!ready) {
-          body.innerHTML = '<div class="grape-empty">回転数・BIG・REG・差枚を入力すると<br>ここにブドウ確率と設定期待度が出ます。</div>';
+          body.innerHTML = '<div class="grape-empty">回転数・BIG・REG・差枚を入力すると<br>ブドウ確率と設定期待度が出ます。</div>';
           $("gpBarsCard").style.display = "none"; $("gpStatsBox").style.display = "none";
         } else if (grapeDen === null) {
-          body.innerHTML = '<div class="grape-empty">この入力だとブドウ回数がマイナスになります。<br>差枚数・BIG・REGの入力を確認してください。</div>';
-          warn.textContent = "差枚が小さすぎるか、ボーナス回数が多すぎる可能性があります。符号（＋／−）の間違いも確認してください。";
-          warn.style.display = "block"; $("gpBarsCard").style.display = "none";
+          body.innerHTML = '<div class="grape-empty">ブドウ回数がマイナスになります。差枚・符号を確認してください。</div>';
+          warn.textContent = "差枚が小さすぎるか、ボーナス回数が多すぎる可能性があります。"; warn.style.display = "block"; $("gpBarsCard").style.display = "none";
         } else {
-          const top = post.indexOf(Math.max.apply(null, post));
-          const hi = post[3] + post[4] + post[5], hi56 = post[4] + post[5];
-          const exp = post.reduce((a, p, i) => a + p * (i + 1), 0) / 100;
-          const nearIdxs = nearestGrapeIdx(m, grapeDen);
-          const lo = G / (grapeCnt + sd), hiD = G / Math.max(grapeCnt - sd, 1);
-          lastResult = { machine: gState.machine, mode: gState.mode, nuki: gState.nuki, G, B, R, diff: D * gState.sign, grapeDen, grapeCnt, post: post.slice(), top, exp, hi, hi56 };
-          body.innerHTML = '<div class="grape-bigprob"><span class="lab">ブドウ確率</span><span class="val">1/' + grapeDen.toFixed(3) + '</span><span class="cnt">約' + fmt(Math.round(grapeCnt), 0) + '回</span></div>'
-            + '<div class="grape-range">ブレの目安（±1σ）: 1/' + lo.toFixed(2) + ' 〜 1/' + hiD.toFixed(2) + '（ブドウ±' + Math.round(sd) + '回程度）</div>'
-            + '<div class="grape-verdict">一番ありそうなのは <b>設定' + (top + 1) + '</b>（' + post[top].toFixed(1) + '%）／期待設定 <b>' + exp.toFixed(2) + '</b>'
-            + '<span class="sub2">高設定（4〜6）合計 ' + hi.toFixed(1) + '% ／ 設定5・6合計 ' + hi56.toFixed(1) + '% ／ ' + nearestGrapeText(m, nearIdxs) + '</span></div>';
-          if (grapeDen < 4.8 || grapeDen > 7.5) {
-            warn.textContent = "ブドウ確率が理論値から大きく外れています。差枚数の符号や桁、回転数を確認してください。";
-            warn.style.display = "block";
-          }
+          const top = post.indexOf(Math.max.apply(null, post)), hi = post[3] + post[4] + post[5], exp = post.reduce((a, p, i) => a + p * (i + 1), 0) / 100;
+          lastResult = { machine: gState.machine, mode: gState.mode, nuki: gState.nuki, G, B, R, diff: D * gState.sign, grapeDen, grapeCnt, post: post.slice(), top, hi, exp };
+          body.innerHTML = `<div class="grape-bigprob"><span class="lab">ブドウ確率</span><span class="val">1/${grapeDen.toFixed(3)}</span><span class="cnt">約${fmt(Math.round(grapeCnt),0)}回</span></div><div class="grape-verdict">一番ありそう <b>設定${top+1}</b>（${post[top].toFixed(1)}%）／期待設定 <b>${exp.toFixed(2)}</b><span class="sub2">高設定（4〜6）合計 ${hi.toFixed(1)}%</span></div>`;
           $("gpBarsCard").style.display = "";
-          $("gpBars").innerHTML = post.map((p, i) =>
-            '<div class="grape-bar-row' + (i === top ? " top" : "") + '"><span class="sl">設定' + (i + 1) + '</span>'
-            + '<div class="grape-bar-track"><div class="grape-bar-fill" style="width:' + Math.max(p, 0.6) + '%"></div></div>'
-            + '<span class="pct">' + p.toFixed(1) + '%</span>'
-            + '<span class="theory">BIG 1/' + m.big[i].toFixed(1) + ' ／ REG 1/' + m.reg[i].toFixed(1) + ' ／ ブドウ 1/' + m.grape[i].toFixed(2) + '</span></div>'
-          ).join("");
+          $("gpBars").innerHTML = post.map((p, i) => `<div class="grape-bar-row${i===top?" top":""}"><span class="sl">設定${i+1}</span><div class="grape-bar-track"><div class="grape-bar-fill" style="width:${Math.max(p,0.6)}%"></div></div><span class="pct">${p.toFixed(1)}%</span></div>`).join("");
         }
-
-        $("gpCopyBtn").disabled = !lastResult;
-        $("gpSaveHistBtn").disabled = !lastResult;
-
+        $("gpCopyBtn").disabled = !lastResult; $("gpSaveHistBtn").disabled = !lastResult;
         if (ready) {
           $("gpStatsBox").style.display = "";
           const st = (id, cid, cnt) => { $(id).textContent = cnt > 0 ? "1/" + (G / cnt).toFixed(1) : "-"; $(cid).textContent = cnt + "回"; };
           st("gpStAll", "gpStAllC", B + R); st("gpStBig", "gpStBigC", B); st("gpStReg", "gpStRegC", R);
-        } else {
-          $("gpStatsBox").style.display = "none";
-        }
-
-        const nearSet = grapeDen !== null ? nearestGrapeIdx(m, grapeDen) : [];
-        $("gpTheoryBody").innerHTML = m.big.map((b, i) => {
-          const all = 1 / (1 / b + 1 / m.reg[i]);
-          return '<tr' + (nearSet.indexOf(i) >= 0 ? ' class="near"' : '') + '><td>設定' + (i + 1) + '</td>'
-            + '<td>1/' + b.toFixed(1) + '</td><td>1/' + m.reg[i].toFixed(1) + '</td><td>1/' + all.toFixed(1) + '</td><td>1/' + m.grape[i].toFixed(2) + '</td></tr>';
-        }).join("");
-        $("gpTheoryNote").textContent = nearSet.length === 0
-          ? "入力すると、逆算ブドウ確率に最も近い設定の行に色が付きます。"
-          : "色の付いた行（" + settingLabel(nearSet) + "）は、逆算ブドウ確率に最も近い設定です。";
+        } else $("gpStatsBox").style.display = "none";
+        $("gpTheoryBody").innerHTML = m.big.map((b, i) => `<tr><td>設定${i+1}</td><td>1/${b.toFixed(1)}</td><td>1/${m.reg[i].toFixed(1)}</td><td>1/${(1/(1/b+1/m.reg[i])).toFixed(1)}</td><td>1/${m.grape[i].toFixed(2)}</td></tr>`).join("");
       }
       renderGrape();
     })();
 
-    // 3. メダル調整計算ツール
-    function calculateMedalLogic(mochimedal) {
-      const b3 = Number(mochimedal);
-      if (isNaN(b3) || b3 <= 0) return { hankan: 0, chosei: 0 };
-      const count = Math.floor(b3 / 51.52);
-      const hankan = Math.floor(count * 51.52 + 2);
-      return { hankan, chosei: hankan - b3 };
-    }
-    function doCalcMedal() {
-      const val = document.getElementById('mochimedal').value;
-      if (!val) return;
-      const btn = document.getElementById('medal-btn');
-      btn.innerText = '計算中...'; btn.disabled = true;
-      const result = calculateMedalLogic(val);
-      document.getElementById('hankan').innerText = result.hankan.toLocaleString();
-      const choseiEl = document.getElementById('chosei');
-      choseiEl.innerText = result.chosei.toLocaleString();
-      choseiEl.className = 'medal-highlight' + (result.chosei < 0 ? ' minus' : result.chosei > 0 ? ' plus' : '');
+    /* 3. 北斗サブ切替 */
+    function applyHokutoSubMode(mode) {
+      hokutoSubMode = mode === 'samai' ? 'samai' : 'rb';
+      document.getElementById('hkSwitchRb').classList.toggle('active', hokutoSubMode === 'rb');
+      document.getElementById('hkSwitchSamai').classList.toggle('active', hokutoSubMode === 'samai');
+      document.getElementById('hk-panel-rb').classList.toggle('active', hokutoSubMode === 'rb');
+      document.getElementById('hk-panel-samai').classList.toggle('active', hokutoSubMode === 'samai');
       persistAllFields();
-      btn.innerText = '計算する'; btn.disabled = false;
     }
+    document.getElementById('hkSwitchRb').addEventListener('click', () => applyHokutoSubMode('rb'));
+    document.getElementById('hkSwitchSamai').addEventListener('click', () => applyHokutoSubMode('samai'));
 
-    // 4. 収支計算ツール
-    function calc1() {
-      const rec = parseInt(document.getElementById('receive1').value) || 0;
-      const cash = parseInt(document.getElementById('cash1').value) || 0;
-      const ic1 = parseInt(document.getElementById('ic1_1').value) || 0;
-      const ic2 = parseInt(document.getElementById('ic2_1').value) || 0;
-      const ex = parseInt(document.getElementById('exchange1').value) || 0;
-      const total = cash + ic1 + ic2 + ex;
-      const use = rec - (total - ex);
-      const hasAny = ['receive1', 'cash1', 'ic1_1', 'ic2_1', 'exchange1'].some(id => document.getElementById(id).value !== '');
-      document.getElementById('use1').innerText = !hasAny ? '' : use.toLocaleString();
-      document.getElementById('total1').innerText = !hasAny ? '' : total.toLocaleString();
-      persistAllFields();
-    }
-    function clearAll1() { ['shop1', 'receive1', 'cash1', 'ic1_1', 'ic2_1', 'exchange1'].forEach(id => document.getElementById(id).value = ''); calc1(); }
-    function copy1() {
-      const getVal = id => parseInt(document.getElementById(id).value) || 0;
-      const shop = document.getElementById('shop1').value.trim();
-      const lines = ['【収支報告】'];
-      if (shop) lines.push(`店名: ${shop}`);
-      lines.push(`受け取り: ${getVal('receive1')}`, `使用: ${parseInt(document.getElementById('use1').innerText.replace(/,/g, '')) || 0}`);
-      if (getVal('cash1') > 0) lines.push(`現金残: ${getVal('cash1')}`);
-      if (getVal('ic1_1') > 0) lines.push(`IC残1: ${getVal('ic1_1')}`);
-      if (getVal('ic2_1') > 0) lines.push(`IC残2: ${getVal('ic2_1')}`);
-      if (getVal('exchange1') > 0) lines.push(`換金: ${getVal('exchange1')}`);
-      lines.push(`持ち: ${parseInt(document.getElementById('total1').innerText.replace(/,/g, '')) || 0}`);
-      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
-    }
-    function calc2() {
-      const rec = parseInt(document.getElementById('receive2').value) || 0;
-      const cash = parseInt(document.getElementById('cash2').value) || 0;
-      const ic1 = parseInt(document.getElementById('ic1_2').value) || 0;
-      const ic2 = parseInt(document.getElementById('ic2_2').value) || 0;
-      const ex = parseInt(document.getElementById('exchange2').value) || 0;
-      const total = cash + ic1 + ic2 + ex;
-      const use = rec - (total - ex);
-      const hasAny = ['receive2', 'cash2', 'ic1_2', 'ic2_2', 'exchange2'].some(id => document.getElementById(id).value !== '');
-      document.getElementById('use2').innerText = !hasAny ? '' : use.toLocaleString();
-      document.getElementById('total2').innerText = !hasAny ? '' : total.toLocaleString();
-      persistAllFields();
-    }
-    function clearAll2() { ['shop2', 'receive2', 'cash2', 'ic1_2', 'ic2_2', 'exchange2'].forEach(id => document.getElementById(id).value = ''); calc2(); }
-    function copy2() {
-      const getVal = id => parseInt(document.getElementById(id).value) || 0;
-      const shop = document.getElementById('shop2').value.trim();
-      const lines = ['【収支報告】'];
-      if (shop) lines.push(`店名: ${shop}`);
-      lines.push(`持ち: ${getVal('receive2')}`, `使用: ${parseInt(document.getElementById('use2').innerText.replace(/,/g, '')) || 0}`);
-      if (getVal('cash2') > 0) lines.push(`現金残: ${getVal('cash2')}`);
-      if (getVal('ic1_2') > 0) lines.push(`IC残1: ${getVal('ic1_2')}`);
-      if (getVal('ic2_2') > 0) lines.push(`IC残2: ${getVal('ic2_2')}`);
-      if (getVal('exchange2') > 0) lines.push(`換金: ${getVal('exchange2')}`);
-      lines.push(`持ち: ${parseInt(document.getElementById('total2').innerText.replace(/,/g, '')) || 0}`);
-      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
-    }
-
-    function parseFinalNum(val) {
-      const half = String(val || '').replace(/[０-９，．－]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
-      const n = Number(half.replace(/[,、\s]/g, ''));
-      return Number.isFinite(n) ? Math.round(n) : 0;
-    }
-    function renderFinalSection(type, containerId) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = '';
-      finalState[type].forEach((item, idx) => {
-        const row = document.createElement('div'); row.className = 'final-row';
-        const labelInput = document.createElement('input'); labelInput.type = 'text'; labelInput.placeholder = '項目名'; labelInput.value = item.label || '';
-        labelInput.addEventListener('input', e => { finalState[type][idx].label = e.target.value; calcFinal(); });
-        const amtInput = document.createElement('input'); amtInput.type = 'text'; amtInput.inputMode = 'numeric'; amtInput.className = 'final-amount'; amtInput.placeholder = '金額'; amtInput.value = item.amount || '';
-        amtInput.addEventListener('input', e => { finalState[type][idx].amount = e.target.value; calcFinal(); });
-        const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'final-del'; delBtn.textContent = '×';
-        delBtn.addEventListener('click', () => {
-          if (finalState[type].length > 1) finalState[type].splice(idx, 1);
-          else finalState[type][0] = { label: '', amount: '' };
-          renderFinal(); persistAllFields();
+    /* 3-A. 北斗 初当たり計算 */
+    (function () {
+      const bulk = document.getElementById('hkBulkInput'), coef = document.getElementById('hkCoefInput');
+      const tbody = document.getElementById('hkResultTbody'), skipEl = document.getElementById('hkSkipStatus');
+      const copyAllBtn = document.getElementById('hkCopyAllBtn'), copyShortBtn = document.getElementById('hkCopyShortBtn');
+      let allText = '', shortText = '';
+      const norm = s => s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/．/g, '.').replace(/，/g, ',').replace(/ /g, ' ');
+      const round1 = n => (Math.round(n * 10) / 10).toFixed(1);
+      function renderHk() {
+        const k = isNaN(parseFloat(coef.value)) || parseFloat(coef.value) < 0 ? 9 : parseFloat(coef.value);
+        document.getElementById('hkSumCoef').textContent = String(k);
+        const lines = bulk.value.split(/\r?\n/), rows = [];
+        let skipped = 0;
+        lines.forEach(line => {
+          const t = line.trim(); if (!t) return;
+          if (/^h(\s|$)/i.test(t)) { skipped++; return; }
+          const nums = norm(t).split(/[.\s,]+/).filter(x => /^\d+$/.test(x)).map(x => parseInt(x, 10));
+          if (nums.length < 3) { skipped++; return; }
+          rows.push({ g: nums[0], rb: nums[1], bb: nums[2] });
         });
-        row.append(labelInput, amtInput, delBtn); container.appendChild(row);
-      });
-    }
-    function calcFinal() {
-      const totalPlus = finalState.plus.reduce((s, i) => s + parseFinalNum(i.amount), 0);
-      const totalMinus = finalState.minus.reduce((s, i) => s + parseFinalNum(i.amount), 0);
-      const balance = totalPlus - totalMinus;
-      document.getElementById('finalPlusSub').textContent = totalPlus.toLocaleString('ja-JP');
-      document.getElementById('finalMinusSub').textContent = totalMinus.toLocaleString('ja-JP');
-      const balEl = document.getElementById('finalBalance');
-      balEl.textContent = balance.toLocaleString('ja-JP');
-      balEl.classList.toggle('neg', balance < 0);
-      persistAllFields(); return balance;
-    }
-    function renderFinal() { renderFinalSection('plus', 'finalPlusRows'); renderFinalSection('minus', 'finalMinusRows'); calcFinal(); }
-    function addFinalRow(type) { finalState[type].push({ label: '', amount: '' }); renderFinal(); }
-    function clearFinal() { finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE)); renderFinal(); }
-    function copyFinal() {
-      const lines = [];
-      ['plus', 'minus'].forEach(type => finalState[type].forEach(item => {
-        const label = (item.label || '').trim(), rawAmt = (item.amount || '').trim();
-        if (!label && !rawAmt) return;
-        const num = parseFinalNum(rawAmt).toLocaleString('ja-JP');
-        lines.push(label ? `${label} ${num}` : num);
-      }));
-      lines.push(`残金 ${calcFinal().toLocaleString('ja-JP')}`);
-      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
-    }
+        skipEl.textContent = skipped > 0 ? `スキップ: ${skipped}行` : '';
+        let tg = 0, trb = 0, tbb = 0, tact = 0, tex = 0, cLines = [];
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:22px 10px;">上にデータを貼り付けると自動計算されます</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map((r, i) => {
+            const ex = Math.round(r.bb * k), act = r.g - ex, prob = r.rb > 0 ? '1/' + (act / r.rb).toFixed(1) : '---';
+            const warn = r.rb > r.bb || r.g === 0 || act <= 0;
+            tg += r.g; trb += r.rb; tbb += r.bb; tact += act; tex += ex;
+            cLines.push(`${r.g}.${r.rb}.${r.bb} ${prob}`);
+            return `<tr class="${warn ? 'row-warn' : ''}"><td class="col-idx">${i+1}</td><td>${r.g.toLocaleString()}</td><td class="col-rb">${r.rb}</td><td class="col-bb">${r.bb}</td><td>${act.toLocaleString()}</td><td class="col-prob">${prob}</td></tr>`;
+          }).join('');
+        }
+        document.getElementById('hkFootG').textContent = tg.toLocaleString();
+        document.getElementById('hkFootRb').textContent = trb.toLocaleString();
+        document.getElementById('hkFootBb').textContent = tbb.toLocaleString();
+        document.getElementById('hkFootActual').textContent = tact.toLocaleString();
+        document.getElementById('hkSumExcluded').textContent = tex.toLocaleString() + 'G';
+        if (rows.length && trb > 0) {
+          const pv = round1(tact / trb);
+          document.getElementById('hkFootProb').textContent = '1/' + pv;
+          document.getElementById('hkSumRaw').textContent = '1/' + round1(tg / trb);
+          cLines.push(`合計 ${tg}.${trb}.${tbb} 1/${pv}`);
+          allText = cLines.join('\n'); shortText = 'rb1/' + pv;
+          copyAllBtn.disabled = false; copyShortBtn.disabled = false;
+          copyShortBtn.textContent = `合算のみコピー (${shortText})`;
+        } else {
+          document.getElementById('hkFootProb').textContent = '---';
+          document.getElementById('hkSumRaw').textContent = '---';
+          allText = rows.length ? cLines.concat(`合計 ${tg}.${trb}.${tbb} ---`).join('\n') : '';
+          shortText = ''; copyAllBtn.disabled = !allText; copyShortBtn.disabled = true;
+          copyShortBtn.textContent = '合算のみコピー (rb1/---)';
+        }
+        persistAllFields();
+      }
+      window.renderHkRb = renderHk;
+      bulk.addEventListener('input', renderHk);
+      coef.addEventListener('input', renderHk);
+      document.getElementById('hkClearBtn').addEventListener('click', () => { bulk.value = ''; renderHk(); bulk.focus(); });
+      copyAllBtn.addEventListener('click', () => { if (allText) navigator.clipboard.writeText(allText).then(() => showToast('コピーしました')); });
+      copyShortBtn.addEventListener('click', () => { if (shortText) navigator.clipboard.writeText(shortText).then(() => showToast('コピーしました')); });
+    })();
 
-    // 5. GOD ベース計算
+    /* 3-B. 北斗 直近差枚計算 */
+    (function () {
+      const AT_RATE = 2.75, COIN_RATE = 34.7, LIMIT_G = 1300;
+      const RENCHAN_MEDALS = [null,134.2561372,250.046316,365.3426547,480.2783512,594.8245558,708.6725116,820.4174026,920.433379,1010.462374,1099.577831,1189.227477,1282.325294,1380.560479,1482.12525,1573.48687,1686.448155,1792.744463,1904.416395,2014.748253,2117.070445,2226.987831,2311.502187,2441.763655,2549.019577,2699.109938];
+      const LABELS = ['前回','前々回','3回前','4回前','5回前','6回前','7回前','8回前','9回前'];
+      let mode = 'medal', rows = [], undoStack = [];
+      const grid = document.getElementById('smGrid'), undoBtn = document.getElementById('smUndo');
+      LABELS.forEach(label => {
+        const row = document.createElement('div'); row.className = 'sm-row';
+        row.innerHTML = `<div class="sm-label">${label}</div><div class="sm-cell"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div><div class="sm-cell"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div><div class="sm-cell sm-result"></div>`;
+        grid.appendChild(row);
+        const inputs = row.querySelectorAll('input');
+        const obj = { row, hamari: inputs[0], dedama: inputs[1], result: row.querySelector('.sm-result') };
+        rows.push(obj);
+        inputs.forEach(inp => inp.addEventListener('input', () => {
+          const c = inp.value.replace(/[^0-9]/g, ''); if (c !== inp.value) inp.value = c; calcSm();
+        }));
+      });
+      const fmt = n => Math.round(n).toLocaleString('ja-JP');
+      function calcSm() {
+        let cumG = 0, cumSamai = 0, final = null, stopped = false;
+        rows.forEach(r => {
+          r.result.textContent = ''; r.row.classList.remove('reached', 'beyond');
+          if (stopped) { if (final && final.reached) r.row.classList.add('beyond'); return; }
+          const hamari = parseInt(r.hamari.value, 10), val = parseInt(r.dedama.value, 10);
+          const dedamaFloat = mode === 'medal' ? val : (val >= 1 && val < RENCHAN_MEDALS.length ? RENCHAN_MEDALS[val] : NaN);
+          if (!(hamari > 0) || !(dedamaFloat > 0)) { stopped = true; return; }
+          const g = mode === 'medal' ? hamari + dedamaFloat / AT_RATE - 10 : hamari + val * 41 - 10;
+          const samai = -(hamari - 10) / COIN_RATE * 50 + parseInt(dedamaFloat, 10);
+          const prev = cumSamai; cumG += g; cumSamai += samai;
+          if (cumG >= LIMIT_G) {
+            const ex = cumG - LIMIT_G;
+            const corr = hamari > ex ? cumSamai + ex / COIN_RATE * 50 : prev + (g - ex) * AT_RATE;
+            r.result.textContent = `1300G・${fmt(corr)}枚`; r.row.classList.add('reached');
+            final = { g: LIMIT_G, samai: corr, reached: true }; stopped = true;
+          } else {
+            r.result.textContent = `${fmt(cumG)}G・${fmt(cumSamai)}枚`;
+            final = { g: cumG, samai: cumSamai, reached: false };
+          }
+        });
+        const bar = document.getElementById('smResultBar'), line = document.getElementById('smResultLine'), fill = document.getElementById('smProgressFill');
+        if (final) {
+          line.innerHTML = `直近 <span class="big">${fmt(final.g)}G</span> 間の推定差枚数は <span class="big">${fmt(final.samai)}枚</span> です`;
+          bar.classList.toggle('reached', final.reached);
+          fill.style.width = Math.min(final.g, LIMIT_G) / LIMIT_G * 100 + '%';
+        } else {
+          line.innerHTML = '直近 <span class="big">—G</span> 間の推定差枚数は <span class="big">—枚</span> です';
+          bar.classList.remove('reached'); fill.style.width = '0%';
+        }
+      }
+      function setMode(next) {
+        mode = next;
+        document.getElementById('smModeMedal').setAttribute('aria-pressed', String(mode === 'medal'));
+        document.getElementById('smModeRenchan').setAttribute('aria-pressed', String(mode === 'renchan'));
+        document.getElementById('smDedamaHead').textContent = mode === 'medal' ? '総獲得' : 'BB連数';
+        document.getElementById('smModeNote').textContent = mode === 'medal' ? '※総獲得枚数で入力した方が精度は高いです' : '※総獲得枚数で入力した方が精度は高いです（BB連数は25連まで）';
+        calcSm();
+      }
+      document.getElementById('smModeMedal').addEventListener('click', () => setMode('medal'));
+      document.getElementById('smModeRenchan').addEventListener('click', () => setMode('renchan'));
+      document.getElementById('smShift').addEventListener('click', () => {
+        undoStack.push({ mode, values: rows.map(r => [r.hamari.value, r.dedama.value]) });
+        if (undoStack.length > 20) undoStack.shift();
+        undoBtn.disabled = false;
+        for (let i = rows.length - 1; i > 0; i--) { rows[i].hamari.value = rows[i - 1].hamari.value; rows[i].dedama.value = rows[i - 1].dedama.value; }
+        rows[0].hamari.value = ''; rows[0].dedama.value = ''; calcSm(); rows[0].hamari.focus();
+      });
+      undoBtn.addEventListener('click', () => {
+        const prev = undoStack.pop(); if (!prev) return;
+        prev.values.forEach((p, i) => { rows[i].hamari.value = p[0]; rows[i].dedama.value = p[1]; });
+        undoBtn.disabled = undoStack.length === 0; setMode(prev.mode);
+      });
+      document.getElementById('smClear').addEventListener('click', () => {
+        rows.forEach(r => { r.hamari.value = ''; r.dedama.value = ''; }); calcSm();
+      });
+      calcSm();
+    })();
+
+    /* 4. GOD ベース計算 */
     function calculateBase() {
       const payout = parseFloat(document.getElementById('payout').value) || 0;
       const diffRaw = document.getElementById('diff').value.trim().replace(/−|ー|―/g, '-').replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
       const games = parseFloat(document.getElementById('games').value) || 0;
-      const errorMsg = document.getElementById('error-msg'), resultBox = document.getElementById('result');
-      if (diffRaw === '' || isNaN(parseFloat(diffRaw)) || games <= 0) { errorMsg.style.display = 'block'; resultBox.style.display = 'none'; return; }
-      errorMsg.style.display = 'none';
-      const investment = payout - parseFloat(diffRaw);
-      if (investment <= 0) { alert('投資枚数が0以下になります。獲得枚数と差枚を確認してください。'); return; }
-      const units = investment / 50;
-      document.getElementById('investment-val').textContent = investment.toLocaleString() + ' 枚';
+      const err = document.getElementById('error-msg'), box = document.getElementById('result');
+      if (diffRaw === '' || isNaN(parseFloat(diffRaw)) || games <= 0) { err.style.display = 'block'; box.style.display = 'none'; return; }
+      err.style.display = 'none';
+      const inv = payout - parseFloat(diffRaw);
+      if (inv <= 0) { alert('投資枚数が0以下になります。獲得枚数と差枚を確認してください。'); return; }
+      const units = inv / 50;
+      document.getElementById('investment-val').textContent = inv.toLocaleString() + ' 枚';
       document.getElementById('units-val').textContent = units.toFixed(2) + ' 回';
       document.getElementById('base-val').textContent = (games / units).toFixed(2);
-      resultBox.style.display = 'block'; persistAllFields();
+      box.style.display = 'block'; persistAllFields();
     }
     function clearFields() {
       ['payout', 'diff', 'games'].forEach(id => document.getElementById(id).value = '');
@@ -2168,25 +1897,119 @@
       persistAllFields();
     }
 
-    ['shop1', 'shop2', 'mochimedal', 'payout', 'diff', 'games'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', persistAllFields);
-    });
+    /* 5. メダル調整 */
+    function calculateMedalLogic(mochimedal) {
+      const b3 = Number(mochimedal); if (isNaN(b3) || b3 <= 0) return { hankan: 0, chosei: 0 };
+      const hankan = Math.floor(Math.floor(b3 / 51.52) * 51.52 + 2);
+      return { hankan, chosei: hankan - b3 };
+    }
+    function doCalcMedal() {
+      const val = document.getElementById('mochimedal').value; if (!val) return;
+      const r = calculateMedalLogic(val);
+      document.getElementById('hankan').innerText = r.hankan.toLocaleString();
+      const el = document.getElementById('chosei'); el.innerText = r.chosei.toLocaleString();
+      el.className = 'medal-highlight' + (r.chosei < 0 ? ' minus' : r.chosei > 0 ? ' plus' : '');
+      persistAllFields();
+    }
 
+    /* 6. 収支計算 */
+    function calc1() {
+      const g = id => parseInt(document.getElementById(id).value) || 0;
+      const total = g('cash1') + g('ic1_1') + g('ic2_1') + g('exchange1');
+      const use = g('receive1') - (total - g('exchange1'));
+      const hasAny = ['receive1','cash1','ic1_1','ic2_1','exchange1'].some(id => document.getElementById(id).value !== '');
+      document.getElementById('use1').innerText = !hasAny ? '' : use.toLocaleString();
+      document.getElementById('total1').innerText = !hasAny ? '' : total.toLocaleString();
+      persistAllFields();
+    }
+    function clearAll1() { ['shop1','receive1','cash1','ic1_1','ic2_1','exchange1'].forEach(id => document.getElementById(id).value = ''); calc1(); }
+    function copy1() {
+      const g = id => parseInt(document.getElementById(id).value) || 0;
+      const shop = document.getElementById('shop1').value.trim(), lines = ['【収支報告】'];
+      if (shop) lines.push(`店名: ${shop}`);
+      lines.push(`受け取り: ${g('receive1')}`, `使用: ${parseInt(document.getElementById('use1').innerText.replace(/,/g,''))||0}`);
+      if (g('cash1')>0) lines.push(`現金残: ${g('cash1')}`);
+      if (g('ic1_1')>0) lines.push(`IC残1: ${g('ic1_1')}`);
+      if (g('ic2_1')>0) lines.push(`IC残2: ${g('ic2_1')}`);
+      if (g('exchange1')>0) lines.push(`換金: ${g('exchange1')}`);
+      lines.push(`持ち: ${parseInt(document.getElementById('total1').innerText.replace(/,/g,''))||0}`);
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
+    }
+    function calc2() {
+      const g = id => parseInt(document.getElementById(id).value) || 0;
+      const total = g('cash2') + g('ic1_2') + g('ic2_2') + g('exchange2');
+      const use = g('receive2') - (total - g('exchange2'));
+      const hasAny = ['receive2','cash2','ic1_2','ic2_2','exchange2'].some(id => document.getElementById(id).value !== '');
+      document.getElementById('use2').innerText = !hasAny ? '' : use.toLocaleString();
+      document.getElementById('total2').innerText = !hasAny ? '' : total.toLocaleString();
+      persistAllFields();
+    }
+    function clearAll2() { ['shop2','receive2','cash2','ic1_2','ic2_2','exchange2'].forEach(id => document.getElementById(id).value = ''); calc2(); }
+    function copy2() {
+      const g = id => parseInt(document.getElementById(id).value) || 0;
+      const shop = document.getElementById('shop2').value.trim(), lines = ['【収支報告】'];
+      if (shop) lines.push(`店名: ${shop}`);
+      lines.push(`持ち: ${g('receive2')}`, `使用: ${parseInt(document.getElementById('use2').innerText.replace(/,/g,''))||0}`);
+      if (g('cash2')>0) lines.push(`現金残: ${g('cash2')}`);
+      if (g('ic1_2')>0) lines.push(`IC残1: ${g('ic1_2')}`);
+      if (g('ic2_2')>0) lines.push(`IC残2: ${g('ic2_2')}`);
+      if (g('exchange2')>0) lines.push(`換金: ${g('exchange2')}`);
+      lines.push(`持ち: ${parseInt(document.getElementById('total2').innerText.replace(/,/g,''))||0}`);
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
+    }
+    function parseFinalNum(val) {
+      const n = Number(String(val||'').replace(/[０-９，．－]/g, s => String.fromCharCode(s.charCodeAt(0)-0xFEE0)).replace(/[,、\s]/g,''));
+      return Number.isFinite(n) ? Math.round(n) : 0;
+    }
+    function renderFinalSection(type, containerId) {
+      const c = document.getElementById(containerId); c.innerHTML = '';
+      finalState[type].forEach((item, idx) => {
+        const row = document.createElement('div'); row.className = 'final-row';
+        const l = document.createElement('input'); l.type = 'text'; l.placeholder = '項目名'; l.value = item.label || '';
+        l.addEventListener('input', e => { finalState[type][idx].label = e.target.value; calcFinal(); });
+        const a = document.createElement('input'); a.type = 'text'; a.inputMode = 'numeric'; a.className = 'final-amount'; a.placeholder = '金額'; a.value = item.amount || '';
+        a.addEventListener('input', e => { finalState[type][idx].amount = e.target.value; calcFinal(); });
+        const d = document.createElement('button'); d.type = 'button'; d.className = 'final-del'; d.textContent = '×';
+        d.addEventListener('click', () => { if (finalState[type].length > 1) finalState[type].splice(idx,1); else finalState[type][0]={label:'',amount:''}; renderFinal(); persistAllFields(); });
+        row.append(l, a, d); c.appendChild(row);
+      });
+    }
+    function calcFinal() {
+      const tp = finalState.plus.reduce((s,i)=>s+parseFinalNum(i.amount),0);
+      const tm = finalState.minus.reduce((s,i)=>s+parseFinalNum(i.amount),0);
+      const bal = tp - tm;
+      document.getElementById('finalPlusSub').textContent = tp.toLocaleString('ja-JP');
+      document.getElementById('finalMinusSub').textContent = tm.toLocaleString('ja-JP');
+      const el = document.getElementById('finalBalance'); el.textContent = bal.toLocaleString('ja-JP'); el.classList.toggle('neg', bal < 0);
+      persistAllFields(); return bal;
+    }
+    function renderFinal() { renderFinalSection('plus','finalPlusRows'); renderFinalSection('minus','finalMinusRows'); calcFinal(); }
+    function addFinalRow(type) { finalState[type].push({label:'',amount:''}); renderFinal(); }
+    function clearFinal() { finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE)); renderFinal(); }
+    function copyFinal() {
+      const lines = [];
+      ['plus','minus'].forEach(t => finalState[t].forEach(i => {
+        const l = (i.label||'').trim(), a = (i.amount||'').trim(); if (!l && !a) return;
+        lines.push(l ? `${l} ${parseFinalNum(a).toLocaleString('ja-JP')}` : parseFinalNum(a).toLocaleString('ja-JP'));
+      }));
+      lines.push(`残金 ${calcFinal().toLocaleString('ja-JP')}`);
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('コピー完了しました！'));
+    }
+
+    /* 初期化 */
+    ['shop1','shop2','mochimedal','payout','diff','games'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.addEventListener('input', persistAllFields);
+    });
     const savedTab = restoreFields();
     const savedState = loadStorageState();
     if (savedTab) activateTab(savedTab, savedState.activeTitle, false);
     applyJugglerSubMode(jugglerSubMode);
-    calcJuggler(); calc1(); calc2(); renderFinal(); renderMemoTabs(); renderSnapshots();
+    applyHokutoSubMode(hokutoSubMode);
+    calcJuggler(); if (window.renderHkRb) window.renderHkRb();
+    calc1(); calc2(); renderFinal(); renderMemoTabs(); renderSnapshots();
     memoTextEl.value = memoState.items[memoState.activeIndex] || '';
     updateMemoMeta(); updateMemoHistoryButtons();
-    if (document.getElementById('mochimedal').value) {
-      const r = calculateMedalLogic(document.getElementById('mochimedal').value);
-      document.getElementById('hankan').innerText = r.hankan.toLocaleString();
-      const choseiEl = document.getElementById('chosei');
-      choseiEl.innerText = r.chosei.toLocaleString();
-      choseiEl.className = 'medal-highlight' + (r.chosei < 0 ? ' minus' : r.chosei > 0 ? ' plus' : '');
-    }
+    if (document.getElementById('mochimedal').value) doCalcMedal();
   </script>
 </body>
 </html>
