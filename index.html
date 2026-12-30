@@ -762,9 +762,25 @@
     .shushi-table input { width: 100%; padding: 12px; background: #333; border: 1px solid #444; color: #fff; border-radius: 8px; text-align: right; font-size: 18px; }
     .shushi-table input.shop-input { text-align: left; font-size: 16px; }
     .shushi-auto { text-align: right; font-weight: 700; color: #ffd700; font-size: 18px; padding: 12px; background: #333; border-radius: 8px; min-height: 46px; }
-    .shushi-btns { display: flex; gap: 10px; margin-top: 10px; }
-    .shushi-btns button { flex: 1; padding: 14px; border: none; color: #fff; font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 16px; }
-    .shushi-copy { background: #e67e22; }
+    .shushi-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .shushi-btns button {
+      padding: 11px 6px;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .shushi-copy { background: var(--accent-dark); }
+    .shushi-history { background: #334155; }
+    .shushi-history:disabled { opacity: 0.4; cursor: default; }
     .shushi-clear { background: #555; }
     .final-subhead { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #aaa; margin: 10px 0 6px; }
     .final-row { display: grid; grid-template-columns: 1fr 124px 36px; gap: 8px; margin-bottom: 8px; }
@@ -1172,33 +1188,37 @@
         <h2>メイン計算</h2>
         <table class="shushi-table">
           <tr><td>店名</td><td><input type="text" class="shop-input" id="shop1"></td></tr>
-          <tr><td>受け取り</td><td><input type="number" inputmode="numeric" id="receive1" oninput="calc1()"></td></tr>
+          <tr><td>受け取り</td><td><input type="number" inputmode="numeric" id="receive1" oninput="onShushiMainInput()"></td></tr>
           <tr><td>使用</td><td id="use1" class="shushi-auto"></td></tr>
-          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash1" oninput="calc1()"></td></tr>
-          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_1" oninput="calc1()"></td></tr>
-          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_1" oninput="calc1()"></td></tr>
-          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange1" oninput="calc1()"></td></tr>
+          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash1" oninput="onShushiMainInput()"></td></tr>
+          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_1" oninput="onShushiMainInput()"></td></tr>
+          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_1" oninput="onShushiMainInput()"></td></tr>
+          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange1" oninput="onShushiMainInput()"></td></tr>
           <tr><td>持ち</td><td id="total1" class="shushi-auto"></td></tr>
         </table>
         <div class="shushi-btns">
-          <button class="shushi-clear" onclick="clearAll1()">クリア</button>
-          <button class="shushi-copy" onclick="copy1()">コピーして報告</button>
+          <button class="shushi-copy" type="button" onclick="copy1()">📋 コピー</button>
+          <button class="shushi-history" id="shushiMainUndoBtn" type="button" onclick="undoShushiSection('main')" disabled>↩ 戻る</button>
+          <button class="shushi-history" id="shushiMainRedoBtn" type="button" onclick="redoShushiSection('main')" disabled>↪ 進む</button>
+          <button class="shushi-clear" type="button" onclick="clearAll1()">クリア</button>
         </div>
 
         <h2>店舗移動用</h2>
         <table class="shushi-table">
           <tr><td>店名</td><td><input type="text" class="shop-input" id="shop2"></td></tr>
-          <tr><td>持ち</td><td><input type="number" inputmode="numeric" id="receive2" oninput="calc2()"></td></tr>
+          <tr><td>持ち</td><td><input type="number" inputmode="numeric" id="receive2" oninput="onShushiMoveInput()"></td></tr>
           <tr><td>使用</td><td id="use2" class="shushi-auto"></td></tr>
-          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash2" oninput="calc2()"></td></tr>
-          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_2" oninput="calc2()"></td></tr>
-          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_2" oninput="calc2()"></td></tr>
-          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange2" oninput="calc2()"></td></tr>
+          <tr><td>現金残</td><td><input type="number" inputmode="numeric" id="cash2" oninput="onShushiMoveInput()"></td></tr>
+          <tr><td>IC残1</td><td><input type="number" inputmode="numeric" id="ic1_2" oninput="onShushiMoveInput()"></td></tr>
+          <tr><td>IC残2</td><td><input type="number" inputmode="numeric" id="ic2_2" oninput="onShushiMoveInput()"></td></tr>
+          <tr><td>換金</td><td><input type="number" inputmode="numeric" id="exchange2" oninput="onShushiMoveInput()"></td></tr>
           <tr><td>持ち</td><td id="total2" class="shushi-auto"></td></tr>
         </table>
         <div class="shushi-btns">
-          <button class="shushi-clear" onclick="clearAll2()">クリア</button>
-          <button class="shushi-copy" onclick="copy2()">コピーして報告</button>
+          <button class="shushi-copy" type="button" onclick="copy2()">📋 コピー</button>
+          <button class="shushi-history" id="shushiMoveUndoBtn" type="button" onclick="undoShushiSection('move')" disabled>↩ 戻る</button>
+          <button class="shushi-history" id="shushiMoveRedoBtn" type="button" onclick="redoShushiSection('move')" disabled>↪ 進む</button>
+          <button class="shushi-clear" type="button" onclick="clearAll2()">クリア</button>
         </div>
 
         <h2>最終収支・残金計算</h2>
@@ -1212,8 +1232,10 @@
 
         <div class="final-total-bar"><span>残金</span><span class="final-total-val" id="finalBalance">0</span></div>
         <div class="shushi-btns">
-          <button class="shushi-clear" onclick="clearFinal()">クリア</button>
-          <button class="shushi-copy" onclick="copyFinal()">コピーして報告</button>
+          <button class="shushi-copy" type="button" onclick="copyFinal()">📋 コピー</button>
+          <button class="shushi-history" id="shushiFinalUndoBtn" type="button" onclick="undoShushiSection('final')" disabled>↩ 戻る</button>
+          <button class="shushi-history" id="shushiFinalRedoBtn" type="button" onclick="redoShushiSection('final')" disabled>↪ 進む</button>
+          <button class="shushi-clear" type="button" onclick="clearFinal()">クリア</button>
         </div>
       </div>
     </section>
@@ -1271,6 +1293,12 @@
     let pendingTypingBase = null;
     let armedDeleteIndex = null;
     let armedDeleteTimer = null;
+
+    const shushiHistory = {
+      main: { undo: [], redo: [], pendingBase: null, timer: null },
+      move: { undo: [], redo: [], pendingBase: null, timer: null },
+      final: { undo: [], redo: [], pendingBase: null, timer: null }
+    };
 
     function loadStorageState() {
       try {
@@ -1912,7 +1940,87 @@
       persistAllFields();
     }
 
-    /* 6. 収支計算 */
+    /* 6. 収支計算 + 戻る/進む */
+    const SHUSHI_MAIN_IDS = ['shop1','receive1','cash1','ic1_1','ic2_1','exchange1'];
+    const SHUSHI_MOVE_IDS = ['shop2','receive2','cash2','ic1_2','ic2_2','exchange2'];
+
+    function snapshotShushiSection(section) {
+      if (section === 'main') return SHUSHI_MAIN_IDS.map(id => document.getElementById(id).value);
+      if (section === 'move') return SHUSHI_MOVE_IDS.map(id => document.getElementById(id).value);
+      return JSON.parse(JSON.stringify(finalState));
+    }
+    function isShushiEqual(section, a, b) {
+      return JSON.stringify(a) === JSON.stringify(b);
+    }
+    function updateShushiHistoryButtons(section) {
+      const h = shushiHistory[section];
+      const map = {
+        main: ['shushiMainUndoBtn', 'shushiMainRedoBtn'],
+        move: ['shushiMoveUndoBtn', 'shushiMoveRedoBtn'],
+        final: ['shushiFinalUndoBtn', 'shushiFinalRedoBtn']
+      };
+      const [uId, rId] = map[section];
+      const uBtn = document.getElementById(uId), rBtn = document.getElementById(rId);
+      const uCount = h.undo.length, rCount = h.redo.length;
+      uBtn.disabled = uCount === 0;
+      rBtn.disabled = rCount === 0;
+      uBtn.textContent = uCount > 0 ? `↩ 戻る(${uCount})` : '↩ 戻る';
+      rBtn.textContent = rCount > 0 ? `↪ 進む(${rCount})` : '↪ 進む';
+    }
+    function pushShushiUndo(section, beforeSnap, afterSnap) {
+      if (isShushiEqual(section, beforeSnap, afterSnap)) return;
+      const h = shushiHistory[section];
+      h.undo.push({ before: beforeSnap, after: afterSnap });
+      if (h.undo.length > 30) h.undo.shift();
+      h.redo = [];
+      updateShushiHistoryButtons(section);
+    }
+    function flushShushiTyping(section) {
+      const h = shushiHistory[section];
+      if (h.timer) { clearTimeout(h.timer); h.timer = null; }
+      if (h.pendingBase !== null) {
+        const current = snapshotShushiSection(section);
+        pushShushiUndo(section, h.pendingBase, current);
+        h.pendingBase = null;
+      }
+    }
+    function scheduleShushiTyping(section) {
+      const h = shushiHistory[section];
+      if (h.pendingBase === null) h.pendingBase = snapshotShushiSection(section);
+      if (h.timer) clearTimeout(h.timer);
+      h.timer = setTimeout(() => flushShushiTyping(section), 700);
+    }
+    function applyShushiSnapshot(section, snap) {
+      if (section === 'main') {
+        SHUSHI_MAIN_IDS.forEach((id, i) => { document.getElementById(id).value = snap[i] || ''; });
+        calc1();
+      } else if (section === 'move') {
+        SHUSHI_MOVE_IDS.forEach((id, i) => { document.getElementById(id).value = snap[i] || ''; });
+        calc2();
+      } else {
+        finalState = JSON.parse(JSON.stringify(snap));
+        renderFinal();
+      }
+    }
+    function undoShushiSection(section) {
+      flushShushiTyping(section);
+      const h = shushiHistory[section];
+      const entry = h.undo.pop(); if (!entry) return;
+      h.redo.push(entry);
+      applyShushiSnapshot(section, entry.before);
+      updateShushiHistoryButtons(section);
+      showToast('直前の内容に戻しました');
+    }
+    function redoShushiSection(section) {
+      flushShushiTyping(section);
+      const h = shushiHistory[section];
+      const entry = h.redo.pop(); if (!entry) return;
+      h.undo.push(entry);
+      applyShushiSnapshot(section, entry.after);
+      updateShushiHistoryButtons(section);
+      showToast('やり直しました');
+    }
+
     function calc1() {
       const g = id => parseInt(document.getElementById(id).value) || 0;
       const total = g('cash1') + g('ic1_1') + g('ic2_1') + g('exchange1');
@@ -1922,7 +2030,15 @@
       document.getElementById('total1').innerText = !hasAny ? '' : total.toLocaleString();
       persistAllFields();
     }
-    function clearAll1() { ['shop1','receive1','cash1','ic1_1','ic2_1','exchange1'].forEach(id => document.getElementById(id).value = ''); calc1(); }
+    function onShushiMainInput() { scheduleShushiTyping('main'); calc1(); }
+    function clearAll1() {
+      flushShushiTyping('main');
+      const before = snapshotShushiSection('main');
+      SHUSHI_MAIN_IDS.forEach(id => document.getElementById(id).value = '');
+      calc1();
+      pushShushiUndo('main', before, snapshotShushiSection('main'));
+      showToast('クリアしました（戻せます）');
+    }
     function copy1() {
       const g = id => parseInt(document.getElementById(id).value) || 0;
       const shop = document.getElementById('shop1').value.trim(), lines = ['【収支報告】'];
@@ -1944,7 +2060,15 @@
       document.getElementById('total2').innerText = !hasAny ? '' : total.toLocaleString();
       persistAllFields();
     }
-    function clearAll2() { ['shop2','receive2','cash2','ic1_2','ic2_2','exchange2'].forEach(id => document.getElementById(id).value = ''); calc2(); }
+    function onShushiMoveInput() { scheduleShushiTyping('move'); calc2(); }
+    function clearAll2() {
+      flushShushiTyping('move');
+      const before = snapshotShushiSection('move');
+      SHUSHI_MOVE_IDS.forEach(id => document.getElementById(id).value = '');
+      calc2();
+      pushShushiUndo('move', before, snapshotShushiSection('move'));
+      showToast('クリアしました（戻せます）');
+    }
     function copy2() {
       const g = id => parseInt(document.getElementById(id).value) || 0;
       const shop = document.getElementById('shop2').value.trim(), lines = ['【収支報告】'];
@@ -1966,11 +2090,25 @@
       finalState[type].forEach((item, idx) => {
         const row = document.createElement('div'); row.className = 'final-row';
         const l = document.createElement('input'); l.type = 'text'; l.placeholder = '項目名'; l.value = item.label || '';
-        l.addEventListener('input', e => { finalState[type][idx].label = e.target.value; calcFinal(); });
-        const a = document.createElement('input'); a.type = 'text'; a.inputMode = 'numeric'; a.className = 'final-amount'; a.placeholder = '金額'; a.value = item.amount || '';
-        a.addEventListener('input', e => { finalState[type][idx].amount = e.target.value; calcFinal(); });
+        l.addEventListener('input', e => {
+          scheduleShushiTyping('final');
+          finalState[type][idx].label = e.target.value;
+          calcFinal();
+        });
+        const a = document.createElement('input'); a.type = 'text'; a.inputMode = 'numeric'; a.className = 'final-amount'; a.placeholder = '金額'; l.value = item.label || ''; a.value = item.amount || '';
+        a.addEventListener('input', e => {
+          scheduleShushiTyping('final');
+          finalState[type][idx].amount = e.target.value;
+          calcFinal();
+        });
         const d = document.createElement('button'); d.type = 'button'; d.className = 'final-del'; d.textContent = '×';
-        d.addEventListener('click', () => { if (finalState[type].length > 1) finalState[type].splice(idx,1); else finalState[type][0]={label:'',amount:''}; renderFinal(); persistAllFields(); });
+        d.addEventListener('click', () => {
+          flushShushiTyping('final');
+          const before = snapshotShushiSection('final');
+          if (finalState[type].length > 1) finalState[type].splice(idx,1); else finalState[type][0]={label:'',amount:''};
+          renderFinal(); persistAllFields();
+          pushShushiUndo('final', before, snapshotShushiSection('final'));
+        });
         row.append(l, a, d); c.appendChild(row);
       });
     }
@@ -1984,8 +2122,21 @@
       persistAllFields(); return bal;
     }
     function renderFinal() { renderFinalSection('plus','finalPlusRows'); renderFinalSection('minus','finalMinusRows'); calcFinal(); }
-    function addFinalRow(type) { finalState[type].push({label:'',amount:''}); renderFinal(); }
-    function clearFinal() { finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE)); renderFinal(); }
+    function addFinalRow(type) {
+      flushShushiTyping('final');
+      const before = snapshotShushiSection('final');
+      finalState[type].push({label:'',amount:''});
+      renderFinal();
+      pushShushiUndo('final', before, snapshotShushiSection('final'));
+    }
+    function clearFinal() {
+      flushShushiTyping('final');
+      const before = snapshotShushiSection('final');
+      finalState = JSON.parse(JSON.stringify(DEFAULT_FINAL_STATE));
+      renderFinal();
+      pushShushiUndo('final', before, snapshotShushiSection('final'));
+      showToast('クリアしました（戻せます）');
+    }
     function copyFinal() {
       const lines = [];
       ['plus','minus'].forEach(t => finalState[t].forEach(i => {
@@ -2000,6 +2151,12 @@
     ['shop1','shop2','mochimedal','payout','diff','games'].forEach(id => {
       const el = document.getElementById(id); if (el) el.addEventListener('input', persistAllFields);
     });
+    SHUSHI_MAIN_IDS.forEach(id => {
+      const el = document.getElementById(id); if (el) el.addEventListener('blur', () => flushShushiTyping('main'));
+    });
+    SHUSHI_MOVE_IDS.forEach(id => {
+      const el = document.getElementById(id); if (el) el.addEventListener('blur', () => flushShushiTyping('move'));
+    });
     const savedTab = restoreFields();
     const savedState = loadStorageState();
     if (savedTab) activateTab(savedTab, savedState.activeTitle, false);
@@ -2007,6 +2164,7 @@
     applyHokutoSubMode(hokutoSubMode);
     calcJuggler(); if (window.renderHkRb) window.renderHkRb();
     calc1(); calc2(); renderFinal(); renderMemoTabs(); renderSnapshots();
+    updateShushiHistoryButtons('main'); updateShushiHistoryButtons('move'); updateShushiHistoryButtons('final');
     memoTextEl.value = memoState.items[memoState.activeIndex] || '';
     updateMemoMeta(); updateMemoHistoryButtons();
     if (document.getElementById('mochimedal').value) doCalcMedal();
